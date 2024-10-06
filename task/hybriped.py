@@ -58,6 +58,7 @@ class Hybriped(VecTask):
         self.rew_scales["lin_vel_xy"] = self.cfg["env"]["learn"]["linearVelocityXYRewardScale"]
         self.rew_scales["ang_vel_z"] = self.cfg["env"]["learn"]["angularVelocityZRewardScale"]
         self.rew_scales["torque"] = self.cfg["env"]["learn"]["torqueRewardScale"]
+        self.rew_scales['up_scale'] = self.cfg["env"]["learn"]["upScale"]
 
         # randomization
         self.randomization_params = self.cfg["task"]["randomization_params"]
@@ -146,6 +147,9 @@ class Hybriped(VecTask):
 
         self.reset_idx(torch.arange(self.num_envs, device=self.device))
 
+        self.inv_start_rot = quat_conjugate(self.start_rotation).repeat((self.num_envs, 1))
+        self.init_up_vec = to_torch(get_axis_params(1., self.up_axis_idx), device=self.device).repeat((self.num_envs, 1))
+
     def create_sim(self):
         self.up_axis_idx = 2 # index of up axis: Y=1, Z=2
         self.sim = super().create_sim(self.device_id, self.graphics_device_id, self.physics_engine, self.sim_params)
@@ -187,6 +191,7 @@ class Hybriped(VecTask):
 
         start_pose = gymapi.Transform()
         start_pose.p = gymapi.Vec3(*self.base_init_state[:3])
+        self.start_rotation = torch.tensor([start_pose.r.x, start_pose.r.y, start_pose.r.z, start_pose.r.w], device=self.device)
 
         body_names = self.gym.get_asset_rigid_body_names(anymal_asset)
         self.dof_names = self.gym.get_asset_dof_names(anymal_asset)
@@ -253,6 +258,8 @@ class Hybriped(VecTask):
             # other
             self.base_index,
             self.max_episode_length,
+            self.inv_start_rot,
+            self.init_up_vec
         )
 
     def compute_observations(self):
@@ -319,18 +326,21 @@ def compute_anymal_reward(
     knee_indices,
     episode_lengths,
     # Dict
-    rew_scales,
+    rew_scales: Dict[str, float],
     # other
-    base_index,
-    max_episode_length
-):
+    base_index: int,
+    max_episode_length: int,
+    inv_start_rot,
+    init_up_vec) -> Tuple[Tensor, Tensor]:
+
     # (reward, reset, feet_in air, feet_air_time, episode sums)
-    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Dict[str, float], int, int) -> Tuple[Tensor, Tensor]
 
     # prepare quantities (TODO: return from obs ?)
     base_quat = root_states[:, 3:7]
     base_lin_vel = quat_rotate_inverse(base_quat, root_states[:, 7:10])
     base_ang_vel = quat_rotate_inverse(base_quat, root_states[:, 10:13])
+    torso_position = root_states[:, 0:3]
+    torso_rotation = root_states[:, 3:7]
 
     # velocity tracking reward
     lin_vel_error = torch.sum(torch.square(commands[:, :2] - base_lin_vel[:, :2]), dim=1)
@@ -341,7 +351,15 @@ def compute_anymal_reward(
     # torque penalty
     rew_torque = torch.sum(torch.square(torques), dim=1) * rew_scales["torque"]
 
-    total_reward = rew_lin_vel_xy + rew_ang_vel_z + rew_torque
+    # up penalty: aligning up axis of robot and environment
+    num_envs = torso_position.shape[0]
+    torso_quat = quat_mul(torso_rotation, inv_start_rot)
+    up_vec = get_basis_vector(torso_quat, init_up_vec).view(num_envs, 3)
+    up_proj = up_vec[:, 2]
+    up_reward = torch.zeros_like(rew_torque)
+    up_reward = torch.where(up_proj > 0.9, up_reward + rew_scales['up_scale'], up_reward)
+
+    total_reward = rew_lin_vel_xy + rew_ang_vel_z + rew_torque + up_reward
     total_reward = torch.clip(total_reward, 0., None)
     # reset agents
     reset = torch.norm(contact_forces[:, base_index, :], dim=1) > 1.

@@ -35,20 +35,20 @@ env:
 
   defaultJointAngles:  # = target angles when action = 0.0
     l4_j1: 0.0      # [rad]
-    l4_j2: 0.0      # [rad]
-    l4_j3: 0.0      # [rad]
+    l4_j2: 0.4      # [rad]
+    l4_j3: 0.8      # [rad]
 
     l3_j1: 0.0      # [rad]
-    l3_j2: 0.0      # [rad]
-    l3_j3: 0.0      # [rad]
+    l3_j2: -0.4      # [rad]
+    l3_j3: -0.8      # [rad]
 
     l2_j1: 0.0      # [rad]
-    l2_j2: 0.0      # [rad]
-    l2_j3: 0.0      # [rad]
+    l2_j2: -0.4      # [rad]
+    l2_j3: -0.8      # [rad]
 
     l1_j1: 0.0      # [rad]
-    l1_j2: 0.0      # [rad]
-    l1_j3: 0.0      # [rad]
+    l1_j2: 0.4      # [rad]
+    l1_j3: 0.8      # [rad]
 
   urdfAsset:
     collapseFixedJoints: True
@@ -59,7 +59,8 @@ env:
     # rewards
     linearVelocityXYRewardScale: 1.0
     angularVelocityZRewardScale: 0.5
-    torqueRewardScale: -0.000025 
+    torqueRewardScale: -0.000025
+    upScale: 0.1
 
     # normalization
     linearVelocityScale: 2.0

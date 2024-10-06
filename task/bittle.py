@@ -136,7 +136,6 @@ class Bittle(VecTask):
         self.default_dof_pos = torch.zeros_like(self.dof_pos, dtype=torch.float, device=self.device, requires_grad=False)
 
         for i in range(self.cfg["env"]["numActions"]):
-            print(self.dof_names)
             name = self.dof_names[i]
             angle = self.named_default_joint_angles[name]
             self.default_dof_pos[:, i] = angle
@@ -429,7 +428,6 @@ def compute_anymal_observations(root_states: Tensor,
 
     commands_scaled = commands*torch.tensor([lin_vel_scale, lin_vel_scale, ang_vel_scale], requires_grad=False, device=commands.device)
 
-    print(base_lin_vel.shape, base_ang_vel.shape, gravity_vec.shape, commands_scaled.shape, dof_pos_scaled.shape, (dof_vel*dof_vel_scale).shape, actions.shape)
     obs = torch.cat((base_lin_vel,# len: 3
                      base_ang_vel,# len: 3
                      projected_gravity,# len: 3
