@@ -45,7 +45,7 @@ class Hybriped(VecTask):
     def __init__(self, cfg, rl_device, sim_device, graphics_device_id, headless, virtual_screen_capture, force_render):
 
         self.cfg = cfg
-
+        
         # normalization
         self.lin_vel_scale = self.cfg["env"]["learn"]["linearVelocityScale"]
         self.ang_vel_scale = self.cfg["env"]["learn"]["angularVelocityScale"]
@@ -58,8 +58,6 @@ class Hybriped(VecTask):
         self.rew_scales["lin_vel_xy"] = self.cfg["env"]["learn"]["linearVelocityXYRewardScale"]
         self.rew_scales["ang_vel_z"] = self.cfg["env"]["learn"]["angularVelocityZRewardScale"]
         self.rew_scales["torque"] = self.cfg["env"]["learn"]["torqueRewardScale"]
-        self.rew_scales['heading_scale'] = self.cfg["env"]["learn"]["headingScale"]
-        self.rew_scales['up_scale'] = self.cfg["env"]["learn"]["upScale"]
 
         # randomization
         self.randomization_params = self.cfg["task"]["randomization_params"]
@@ -90,7 +88,6 @@ class Hybriped(VecTask):
         self.cfg["env"]["numObservations"] = 48
         self.cfg["env"]["numActions"] = 12
 
-        print(self.cfg)
         super().__init__(config=self.cfg, rl_device=rl_device, sim_device=sim_device, graphics_device_id=graphics_device_id, headless=headless, virtual_screen_capture=virtual_screen_capture, force_render=force_render)
 
         # other
@@ -149,14 +146,6 @@ class Hybriped(VecTask):
 
         self.reset_idx(torch.arange(self.num_envs, device=self.device))
 
-        self.up_vec = to_torch(get_axis_params(1., self.up_axis_idx), device=self.device).repeat((self.num_envs, 1))
-        self.heading_vec = to_torch([1, 0, 0], device=self.device).repeat((self.num_envs, 1))
-        self.basis_vec0 = self.heading_vec.clone()
-        self.basis_vec1 = self.up_vec.clone()        
-        self.inv_start_rot = quat_conjugate(self.start_rotation).repeat((self.num_envs, 1))
-
-        self.targets = to_torch([1000, 0, 0], device=self.device).repeat((self.num_envs, 1))
-
     def create_sim(self):
         self.up_axis_idx = 2 # index of up axis: Y=1, Z=2
         self.sim = super().create_sim(self.device_id, self.graphics_device_id, self.physics_engine, self.sim_params)
@@ -178,18 +167,15 @@ class Hybriped(VecTask):
     def _create_envs(self, num_envs, spacing, num_per_row):
         asset_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets')
         asset_file = "urdf/hybriped/urdf/hybriped.urdf"
-        #asset_path = os.path.join(asset_root, asset_file)
-        #asset_root = os.path.dirname(asset_path)
-        #asset_file = os.path.basename(asset_path)
 
         asset_options = gymapi.AssetOptions()
-        #asset_options.default_dof_drive_mode = gymapi.DOF_MODE_POS
-        #asset_options.collapse_fixed_joints = True
-        #asset_options.replace_cylinder_with_capsule = True
+        asset_options.default_dof_drive_mode = gymapi.DOF_MODE_NONE
+        asset_options.collapse_fixed_joints = True
+        asset_options.replace_cylinder_with_capsule = True
         asset_options.flip_visual_attachments = False
-        #asset_options.fix_base_link = self.cfg["env"]["urdfAsset"]["fixBaseLink"]
+        asset_options.fix_base_link = self.cfg["env"]["urdfAsset"]["fixBaseLink"]
         asset_options.density = 0.001
-        asset_options.angular_damping = 0.4
+        asset_options.angular_damping = 0.0
         asset_options.linear_damping = 0.0
         asset_options.armature = 0.0
         asset_options.thickness = 0.01
@@ -200,23 +186,20 @@ class Hybriped(VecTask):
         self.num_bodies = self.gym.get_asset_rigid_body_count(anymal_asset)
 
         start_pose = gymapi.Transform()
-        start_pose.r = gymapi.Quat.from_euler_zyx(*self.base_init_state[3:6])
         start_pose.p = gymapi.Vec3(*self.base_init_state[:3])
-
-        self.start_rotation = torch.tensor([start_pose.r.x, start_pose.r.y, start_pose.r.z, start_pose.r.w], device=self.device)
 
         body_names = self.gym.get_asset_rigid_body_names(anymal_asset)
         self.dof_names = self.gym.get_asset_dof_names(anymal_asset)
-        extremity_name = "SHANK" if asset_options.collapse_fixed_joints else "knee"
+        extremity_name = "SHANK" if asset_options.collapse_fixed_joints else "FOOT"
         feet_names = [s for s in body_names if extremity_name in s]
         self.feet_indices = torch.zeros(len(feet_names), dtype=torch.long, device=self.device, requires_grad=False)
-        knee_names = [s for s in body_names if "shoulder" in s]
+        knee_names = [s for s in body_names if "THIGH" in s]
         self.knee_indices = torch.zeros(len(knee_names), dtype=torch.long, device=self.device, requires_grad=False)
         self.base_index = 0
 
         dof_props = self.gym.get_asset_dof_properties(anymal_asset)
         for i in range(self.num_dof):
-            dof_props['driveMode'][i] = self.cfg["env"]["urdfAsset"]["defaultDofDriveMode"] #gymapi.DOF_MODE_POS
+            dof_props['driveMode'][i] = gymapi.DOF_MODE_POS
             dof_props['stiffness'][i] = self.cfg["env"]["control"]["stiffness"] #self.Kp
             dof_props['damping'][i] = self.cfg["env"]["control"]["damping"] #self.Kd
 
@@ -239,7 +222,7 @@ class Hybriped(VecTask):
         for i in range(len(knee_names)):
             self.knee_indices[i] = self.gym.find_actor_rigid_body_handle(self.envs[0], self.anymal_handles[0], knee_names[i])
 
-        self.base_index = self.gym.find_actor_rigid_body_handle(self.envs[0], self.anymal_handles[0], "base-frame-link")
+        self.base_index = self.gym.find_actor_rigid_body_handle(self.envs[0], self.anymal_handles[0], "base")
 
     def pre_physics_step(self, actions):
         self.actions = actions.clone().to(self.device)
@@ -253,7 +236,6 @@ class Hybriped(VecTask):
         if len(env_ids) > 0:
             self.reset_idx(env_ids)
 
-        self.prev_torques = self.torques.clone()
         self.compute_observations()
         self.compute_reward(self.actions)
 
@@ -262,7 +244,6 @@ class Hybriped(VecTask):
             # tensors
             self.root_states,
             self.commands,
-            self.prev_torques,
             self.torques,
             self.contact_forces,
             self.knee_indices,
@@ -272,10 +253,6 @@ class Hybriped(VecTask):
             # other
             self.base_index,
             self.max_episode_length,
-            self.targets,
-            self.heading_vec,
-            self.up_vec,
-            self.inv_start_rot
         )
 
     def compute_observations(self):
@@ -285,14 +262,14 @@ class Hybriped(VecTask):
         self.gym.refresh_dof_force_tensor(self.sim)
 
         self.obs_buf[:] = compute_anymal_observations(  # tensors
-                                                        self.root_states,#state of the root(torso): position(3), orientation(4), linear vel(3), angular vel(3)
-                                                        self.commands,#command to the robot: vx, vy, w
-                                                        self.dof_pos,#current pos of joints: 8 positions
-                                                        self.default_dof_pos,#default pos of joints: 8 positions
-                                                        self.dof_vel,#default speed of joints: 8 velocities
-                                                        self.gravity_vec, #gravity unit vector: (0, 0, -1)
-                                                        self.actions, #desired pos joints sent to the motors, a PD controller produces torques
-                                                        # scales (constant values)
+                                                        self.root_states,
+                                                        self.commands,
+                                                        self.dof_pos,
+                                                        self.default_dof_pos,
+                                                        self.dof_vel,
+                                                        self.gravity_vec,
+                                                        self.actions,
+                                                        # scales
                                                         self.lin_vel_scale,
                                                         self.ang_vel_scale,
                                                         self.dof_pos_scale,
@@ -335,51 +312,25 @@ class Hybriped(VecTask):
 @torch.jit.script
 def compute_anymal_reward(
     # tensors
-    root_states: Tensor,
-    commands: Tensor,
-    prev_torques: Tensor,
-    torques: Tensor,
-    contact_forces: Tensor,
-    knee_indices: Tensor,
-    episode_lengths: Tensor,
+    root_states,
+    commands,
+    torques,
+    contact_forces,
+    knee_indices,
+    episode_lengths,
     # Dict
-    rew_scales: Dict[str, float],
+    rew_scales,
     # other
-    base_index: int,
-    max_episode_length: int,
-    targets,
-    vec0,
-    vec1,
-    inv_start_rot) -> Tuple[Tensor, Tensor]:  # (reward, reset, feet_in air, feet_air_time, episode sums)
+    base_index,
+    max_episode_length
+):
+    # (reward, reset, feet_in air, feet_air_time, episode sums)
+    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Dict[str, float], int, int) -> Tuple[Tensor, Tensor]
 
     # prepare quantities (TODO: return from obs ?)
     base_quat = root_states[:, 3:7]
     base_lin_vel = quat_rotate_inverse(base_quat, root_states[:, 7:10])
     base_ang_vel = quat_rotate_inverse(base_quat, root_states[:, 10:13])
-
-    torso_position = root_states[:, 0:3]
-    torso_rotation = root_states[:, 3:7]
-
-    to_target = targets - torso_position
-    to_target[:, 2] = 0
-    target_dirs = normalize(to_target)
-
-    num_envs = torso_position.shape[0]
-    torso_quat = quat_mul(torso_rotation, inv_start_rot)
-
-    heading_vec = get_basis_vector(torso_quat, vec0).view(num_envs, 3)
-    heading_proj = torch.bmm(heading_vec.view(num_envs, 1, 3), target_dirs.view(num_envs, 3, 1)).view(num_envs)
-
-    # reward from direction headed
-    heading_weight_tensor = torch.ones_like(heading_proj) * rew_scales["heading_scale"]
-    heading_reward = torch.where(heading_proj > 0.8, heading_weight_tensor, rew_scales["heading_scale"] * heading_proj / 0.8)
-
-    up_vec = get_basis_vector(torso_quat, vec1).view(num_envs, 3)
-    up_proj = up_vec[:, 2]
-
-    # aligning up axis of ant and environment
-    up_reward = torch.zeros_like(heading_reward)
-    up_reward = torch.where(up_proj > 0.9, up_reward + rew_scales['up_scale'], up_reward)
 
     # velocity tracking reward
     lin_vel_error = torch.sum(torch.square(commands[:, :2] - base_lin_vel[:, :2]), dim=1)
@@ -387,17 +338,14 @@ def compute_anymal_reward(
     rew_lin_vel_xy = torch.exp(-lin_vel_error/0.25) * rew_scales["lin_vel_xy"]
     rew_ang_vel_z = torch.exp(-ang_vel_error/0.25) * rew_scales["ang_vel_z"]
 
-    # torque penalty(reward)
-    rew_torque = torch.sum(torch.abs(prev_torques - torques), dim=1) * rew_scales["torque"]
+    # torque penalty
+    rew_torque = torch.sum(torch.square(torques), dim=1) * rew_scales["torque"]
 
-    total_reward = rew_lin_vel_xy + rew_ang_vel_z + rew_torque + up_reward # + heading_reward 
+    total_reward = rew_lin_vel_xy + rew_ang_vel_z + rew_torque
     total_reward = torch.clip(total_reward, 0., None)
-
     # reset agents
-    reset = torch.norm(contact_forces[:, base_index, :], dim=1) > 1.5
+    reset = torch.norm(contact_forces[:, base_index, :], dim=1) > 1.
     reset = reset | torch.any(torch.norm(contact_forces[:, knee_indices, :], dim=2) > 1., dim=1)
-    reset = torch.where(up_proj < 0.85, torch.ones_like(reset), reset)
-
     time_out = episode_lengths >= max_episode_length - 1  # no terminal reward for time-outs
     reset = reset | time_out
 
@@ -405,22 +353,22 @@ def compute_anymal_reward(
 
 
 @torch.jit.script
-def compute_anymal_observations(root_states: Tensor,
-                                commands: Tensor,
-                                dof_pos: Tensor,
-                                default_dof_pos: Tensor,
-                                dof_vel: Tensor,
-                                gravity_vec: Tensor,
-                                actions: Tensor,
-                                lin_vel_scale: float,
-                                ang_vel_scale: float,
-                                dof_pos_scale: float,
-                                dof_vel_scale: float
-                                ) -> Tensor:
-    # base_position = root_states[:, 0:3]
+def compute_anymal_observations(root_states,
+                                commands,
+                                dof_pos,
+                                default_dof_pos,
+                                dof_vel,
+                                gravity_vec,
+                                actions,
+                                lin_vel_scale,
+                                ang_vel_scale,
+                                dof_pos_scale,
+                                dof_vel_scale
+                                ):
+
+    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, float, float, float, float) -> Tensor
     base_quat = root_states[:, 3:7]
-    #Convert to robot local coordinate
-    base_lin_vel = quat_rotate_inverse(base_quat, root_states[:, 7:10]) * lin_vel_scale 
+    base_lin_vel = quat_rotate_inverse(base_quat, root_states[:, 7:10]) * lin_vel_scale
     base_ang_vel = quat_rotate_inverse(base_quat, root_states[:, 10:13]) * ang_vel_scale
     projected_gravity = quat_rotate(base_quat, gravity_vec)
     dof_pos_scaled = (dof_pos - default_dof_pos) * dof_pos_scale

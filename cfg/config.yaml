@@ -33,7 +33,7 @@ num_subscenes: 4 # Splits the simulation into N physics scenes and runs each one
 
 # RLGames Arguments
 # test - if set, run policy in inference mode (requires setting checkpoint to load)
-test: False
+test: 0
 # used to set checkpoint path
 checkpoint: '' #'runs/Bittle_04-18-57-03/nn/last_Bittle_ep_1000_rew_62.297264.pth'
 # set sigma when restoring network

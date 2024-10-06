@@ -177,7 +177,7 @@ class Bittle(VecTask):
         self.gym.add_ground(self.sim, plane_params)
 
     def _create_envs(self, num_envs, spacing, num_per_row):
-        asset_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets')
+        asset_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets')
         asset_file = "urdf/bittle/urdf/bittle.urdf"
         #asset_path = os.path.join(asset_root, asset_file)
         #asset_root = os.path.dirname(asset_path)

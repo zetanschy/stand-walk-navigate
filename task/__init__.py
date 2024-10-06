@@ -27,9 +27,11 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 from task.hybriped import Hybriped
 from task.bittle import Bittle
+from task.anymal import Anymal
 
 # Mappings from strings to environments
 isaacgym_task_map = {
+    "Anymal": Anymal,
     "Bittle": Bittle,
     "Hybriped": Hybriped
 }

@@ -32,6 +32,7 @@ class AssetDesc:
 
 
 asset_descriptors = [
+    AssetDesc("urdf/bittle/urdf/bittle.urdf", False),
     AssetDesc("urdf/hybriped/urdf/hybriped.urdf", False)
 ]
 
