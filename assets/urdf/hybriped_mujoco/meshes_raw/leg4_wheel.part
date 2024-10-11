@@ -1,0 +1,14 @@
+{
+    "configuration": "default",
+    "documentId": "6e21347d6f5dfecba5003d52",
+    "documentMicroversion": "56d7fa3c9985d3380fcbaa8e",
+    "documentVersion": "13fb8914a3f437ca64e81a10",
+    "elementId": "f4d05e93eb4f76b547545857",
+    "fullConfiguration": "default",
+    "id": "MPBIzjlpVC/KwP0Po",
+    "isStandardContent": false,
+    "name": "leg4_wheel <1>",
+    "partId": "JFD",
+    "suppressed": false,
+    "type": "Part"
+}

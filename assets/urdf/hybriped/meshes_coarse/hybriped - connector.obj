@@ -1,5 +1,5 @@
 # File units = meters
-mtllib hybriped - connector.mtl
+mtllib hybriped-connector.mtl
 g connector
 v -0.0251495 -0.00394815 -0.0064 
 v -0.0256732 -0.00263365 -0.0064 

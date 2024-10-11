@@ -3,7 +3,7 @@
 <visual>
 <origin xyz="0.0003690732206966889869 0.40912817472427787102 -0.20730835231340502545" rpy="2.0381004002404665698 8.2656791788675847843e-09 3.1415926370584004168" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - camera.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - camera.obj"/>
 </geometry>
 <material name="camera_material">
 <color rgba="1 0 0 1.0"/>
@@ -12,13 +12,13 @@
 <collision>
 <origin xyz="0.0003690732206966889869 0.40912817472427787102 -0.20730835231340502545" rpy="2.0381004002404665698 8.2656791788675847843e-09 3.1415926370584004168" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - camera.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - camera.obj"/>
 </geometry>
 </collision>
 <visual>
 <origin xyz="-3.7312449756801460937e-05 -0.27555271884618554035 -0.2465477823891981668" rpy="1.57079633393018403 -8.2656789344016852188e-09 -1.6531392932840018702e-08" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - base_link.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - base_link.obj"/>
 </geometry>
 <material name="base_link_material">
 <color rgba="0.76862745098039220171 0.88627450980392152857 0.95294117647058818044 1.0"/>
@@ -27,13 +27,13 @@
 <collision>
 <origin xyz="-3.7312449756801460937e-05 -0.27555271884618554035 -0.2465477823891981668" rpy="1.57079633393018403 -8.2656789344016852188e-09 -1.6531392932840018702e-08" />
 <geometry>
-<mesh filename="meshes_raw/base_link.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/base_link.stl"/>
 </geometry>
 </collision>
 <visual>
 <origin xyz="-0.00070026587282957157652 -0.27555271883522602927 -0.24654778246612540915" rpy="1.57079633393018403 -8.2656789344016852188e-09 -1.6531392932840025319e-08" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - connector.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - connector.obj"/>
 </geometry>
 <material name="connector_material">
 <color rgba="0.98039215686274505668 0.71372549019607844922 0.0039215686274509803377 1.0"/>
@@ -42,7 +42,7 @@
 <collision>
 <origin xyz="-0.00070026587282957157652 -0.27555271883522602927 -0.24654778246612540915" rpy="1.57079633393018403 -8.2656789344016852188e-09 -1.6531392932840025319e-08" />
 <geometry>
-<mesh filename="meshes_raw/connector.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/connector.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -56,7 +56,7 @@
 <visual>
 <origin xyz="0.00023520267927328031288 0.10689444501364001039 0.026469713252837617778" rpy="-3.141592653589793116 1.0530111506047025756e-16 -5.5096607094127857909e-25" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg1_link1.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg1_link1.obj"/>
 </geometry>
 <material name="leg1_link1_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -65,7 +65,7 @@
 <collision>
 <origin xyz="0.00023520267927328031288 0.10689444501364001039 0.026469713252837617778" rpy="-3.141592653589793116 1.0530111506047025756e-16 -5.5096607094127857909e-25" />
 <geometry>
-<mesh filename="meshes_raw/leg1_link1.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg1_link1.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -79,7 +79,7 @@
 <visual>
 <origin xyz="-0.10689444501329535553 0.093215007009578965125 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg1_link2.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg1_link2.obj"/>
 </geometry>
 <material name="leg1_link2_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -88,7 +88,7 @@
 <collision>
 <origin xyz="-0.10689444501329535553 0.093215007009578965125 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_raw/leg1_link2.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg1_link2.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -102,7 +102,7 @@
 <visual>
 <origin xyz="0.079215809889336241678 -0.019982684775523479326 -0.10147407967144021768" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg1_link3.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg1_link3.obj"/>
 </geometry>
 <material name="leg1_link3_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -111,7 +111,7 @@
 <collision>
 <origin xyz="0.079215809889336241678 -0.019982684775523479326 -0.10147407967144021768" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_raw/leg1_link3.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg1_link3.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -125,7 +125,7 @@
 <visual>
 <origin xyz="0.038000000000001032952 3.4694469519536141888e-17 -0.040500000000000146994" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg1_wheel.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg1_wheel.obj"/>
 </geometry>
 <material name="leg1_wheel_material">
 <color rgba="0.090196078431372547768 0.090196078431372547768 0.090196078431372547768 1.0"/>
@@ -134,12 +134,12 @@
 <collision>
 <origin xyz="0.038000000000001032952 3.4694469519536141888e-17 -0.040500000000000146994" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_raw/leg1_wheel.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg1_wheel.stl"/>
 </geometry>
 </collision>
 <inertial>
 <origin xyz="-8.5446927311492808413e-12 -2.3183114949316980839e-12 -0.04049999995522140378" rpy="0 0 0"/>
-<mass value="0.05" />
+<mass value="1.1593044132855128137" />
 <inertia ixx="0.0014427406132376328473" ixy="-1.1274485526358028716e-13"  ixz="6.8469916281536000525e-14" iyy="0.0014427406115900950553" iyz="1.0757162104565171058e-15" izz="0.0010576576696193994674" />
 </inertial>
 </link>
@@ -149,7 +149,7 @@
 <parent link="leg1_link3" />
 <child link="leg1_wheel" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" />
+<limit effort="80" velocity="20" />
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -158,7 +158,7 @@
 <parent link="leg1_link2" />
 <child link="leg1_link3" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -167,7 +167,7 @@
 <parent link="leg1_link1" />
 <child link="leg1_link2" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -176,7 +176,7 @@
 <parent link="base_link" />
 <child link="leg1_link1" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
+<limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -184,7 +184,7 @@
 <visual>
 <origin xyz="0.0002352026792732525573 0.10689444501364001039 0.026469713252837617778" rpy="-3.141592653589793116 1.053011154190488186e-16 -2.7335202829567424037e-25" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg2_link1.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg2_link1.obj"/>
 </geometry>
 <material name="leg2_link1_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -193,7 +193,7 @@
 <collision>
 <origin xyz="0.0002352026792732525573 0.10689444501364001039 0.026469713252837617778" rpy="-3.141592653589793116 1.053011154190488186e-16 -2.7335202829567424037e-25" />
 <geometry>
-<mesh filename="meshes_raw/leg2_link1.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg2_link1.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -207,7 +207,7 @@
 <visual>
 <origin xyz="-0.10689444501329534165 0.093215007009578965125 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg2_link2.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg2_link2.obj"/>
 </geometry>
 <material name="leg2_link2_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -216,7 +216,7 @@
 <collision>
 <origin xyz="-0.10689444501329534165 0.093215007009578965125 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_raw/leg2_link2.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg2_link2.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -230,7 +230,7 @@
 <visual>
 <origin xyz="0.079215809889336186167 -0.019982684775523396059 -0.10147407967144017604" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg2_link3.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg2_link3.obj"/>
 </geometry>
 <material name="leg2_link3_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -239,7 +239,7 @@
 <collision>
 <origin xyz="0.079215809889336186167 -0.019982684775523396059 -0.10147407967144017604" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_raw/leg2_link3.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg2_link3.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -253,7 +253,7 @@
 <visual>
 <origin xyz="0.038000000000001143974 0 -0.040500000000000146994" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg2_wheel.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg2_wheel.obj"/>
 </geometry>
 <material name="leg2_wheel_material">
 <color rgba="0.090196078431372547768 0.090196078431372547768 0.090196078431372547768 1.0"/>
@@ -262,12 +262,12 @@
 <collision>
 <origin xyz="0.038000000000001143974 0 -0.040500000000000146994" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_raw/leg2_wheel.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg2_wheel.stl"/>
 </geometry>
 </collision>
 <inertial>
 <origin xyz="-8.5445817088468183256e-12 -2.3183452651292983916e-12 -0.04049999995522140378" rpy="0 0 0"/>
-<mass value="0.05" />
+<mass value="1.1593044132855128137" />
 <inertia ixx="0.0014427406132376326305" ixy="-1.1274494950278074388e-13"  ixz="6.8469916794774383311e-14" iyy="0.001442740611590095489" iyz="1.0757146384922594537e-15" izz="0.0010576576696193994674" />
 </inertial>
 </link>
@@ -277,7 +277,7 @@
 <parent link="leg2_link3" />
 <child link="leg2_wheel" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" />
+<limit effort="80" velocity="20" />
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -286,7 +286,7 @@
 <parent link="leg2_link2" />
 <child link="leg2_link3" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -295,7 +295,7 @@
 <parent link="leg2_link1" />
 <child link="leg2_link2" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -304,7 +304,7 @@
 <parent link="base_link" />
 <child link="leg2_link1" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
+<limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -312,7 +312,7 @@
 <visual>
 <origin xyz="0.00023520267927326643509 0.10689444501363998263 0.026469713252837590023" rpy="-3.141592653589793116 1.0530111498737296395e-16 2.7480133638797713811e-25" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg3_link1.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg3_link1.obj"/>
 </geometry>
 <material name="leg3_link1_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -321,7 +321,7 @@
 <collision>
 <origin xyz="0.00023520267927326643509 0.10689444501363998263 0.026469713252837590023" rpy="-3.141592653589793116 1.0530111498737296395e-16 2.7480133638797713811e-25" />
 <geometry>
-<mesh filename="meshes_raw/leg3_link1.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg3_link1.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -335,7 +335,7 @@
 <visual>
 <origin xyz="-0.1068944450132953139 0.093215007009579020636 0.015764797320918469414" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg3_link2.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg3_link2.obj"/>
 </geometry>
 <material name="leg3_link2_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -344,7 +344,7 @@
 <collision>
 <origin xyz="-0.1068944450132953139 0.093215007009579020636 0.015764797320918469414" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_raw/leg3_link2.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg3_link2.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -358,7 +358,7 @@
 <visual>
 <origin xyz="0.079215809889336186167 -0.019982684775523437692 -0.10147407967144021768" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg3_link3.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg3_link3.obj"/>
 </geometry>
 <material name="leg3_link3_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -367,7 +367,7 @@
 <collision>
 <origin xyz="0.079215809889336186167 -0.019982684775523437692 -0.10147407967144021768" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_raw/leg3_link3.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg3_link3.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -381,7 +381,7 @@
 <visual>
 <origin xyz="0.038000000000001143974 4.1633363423443370266e-17 -0.040500000000000119238" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg3_wheel.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg3_wheel.obj"/>
 </geometry>
 <material name="leg3_wheel_material">
 <color rgba="0.090196078431372547768 0.090196078431372547768 0.090196078431372547768 1.0"/>
@@ -390,12 +390,12 @@
 <collision>
 <origin xyz="0.038000000000001143974 4.1633363423443370266e-17 -0.040500000000000119238" rpy="1.570796326794896558 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_raw/leg3_wheel.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg3_wheel.stl"/>
 </geometry>
 </collision>
 <inertial>
 <origin xyz="-8.5445747699529144184e-12 -2.3183029104963698311e-12 -0.040499999955221376025" rpy="0 0 0"/>
-<mass value="0.05" />
+<mass value="1.1593044132855128137" />
 <inertia ixx="0.0014427406132376324136" ixy="-1.1274503517379735717e-13"  ixz="6.8469915383469609206e-14" iyy="0.0014427406115900950553" iyz="1.0757139956207465122e-15" izz="0.0010576576696193994674" />
 </inertial>
 </link>
@@ -405,7 +405,7 @@
 <parent link="leg3_link3" />
 <child link="leg3_wheel" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" />
+<limit effort="80" velocity="20" />
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -414,7 +414,7 @@
 <parent link="leg3_link2" />
 <child link="leg3_link3" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -423,7 +423,7 @@
 <parent link="leg3_link1" />
 <child link="leg3_link2" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -432,7 +432,7 @@
 <parent link="base_link" />
 <child link="leg3_link1" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
+<limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -440,7 +440,7 @@
 <visual>
 <origin xyz="0.00023520267927326643509 0.10689444501364001039 0.026469713252837603901" rpy="-3.141592653589793116 1.0530111372666316666e-16 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg4_link1.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg4_link1.obj"/>
 </geometry>
 <material name="leg4_link1_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -449,7 +449,7 @@
 <collision>
 <origin xyz="0.00023520267927326643509 0.10689444501364001039 0.026469713252837603901" rpy="-3.141592653589793116 1.0530111372666316666e-16 0" />
 <geometry>
-<mesh filename="meshes_raw/leg4_link1.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg4_link1.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -463,7 +463,7 @@
 <visual>
 <origin xyz="-0.10689444501329525838 0.093215007009578979003 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg4_link2.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg4_link2.obj"/>
 </geometry>
 <material name="leg4_link2_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -472,7 +472,7 @@
 <collision>
 <origin xyz="-0.10689444501329525838 0.093215007009578979003 0.015764797320918483292" rpy="1.570796326794896558 1.5707963267930888929 0" />
 <geometry>
-<mesh filename="meshes_raw/leg4_link2.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg4_link2.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -486,7 +486,7 @@
 <visual>
 <origin xyz="0.079215809889336116778 -0.01998268477552345157 -0.10147407967144017604" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg4_link3.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg4_link3.obj"/>
 </geometry>
 <material name="leg4_link3_material">
 <color rgba="0.91764705882352937127 0.91764705882352937127 0.91764705882352937127 1.0"/>
@@ -495,7 +495,7 @@
 <collision>
 <origin xyz="0.079215809889336116778 -0.01998268477552345157 -0.10147407967144017604" rpy="-1.570796326794896558 -1.5707963267941134067 0" />
 <geometry>
-<mesh filename="meshes_raw/leg4_link3.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg4_link3.stl"/>
 </geometry>
 </collision>
 <inertial>
@@ -509,7 +509,7 @@
 <visual>
 <origin xyz="0.038000000000001254996 3.4694469519536141888e-17 -0.040500000000000160871" rpy="1.57079632679489678 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_coarse/hybriped - leg4_wheel.obj"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_coarse/hybriped - leg4_wheel.obj"/>
 </geometry>
 <material name="leg4_wheel_material">
 <color rgba="0.090196078431372547768 0.090196078431372547768 0.090196078431372547768 1.0"/>
@@ -518,12 +518,12 @@
 <collision>
 <origin xyz="0.038000000000001254996 3.4694469519536141888e-17 -0.040500000000000160871" rpy="1.57079632679489678 1.5707963267948930053 0" />
 <geometry>
-<mesh filename="meshes_raw/leg4_wheel.stl"/>
+<mesh filename="/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/meshes_raw/leg4_wheel.stl"/>
 </geometry>
 </collision>
 <inertial>
 <origin xyz="-8.54447068654435581e-12 -2.3183066252892835127e-12 -0.040499999955221417658" rpy="0 0 0"/>
-<mass value="0.05" />
+<mass value="1.1593044132855128137" />
 <inertia ixx="0.001442740613237633281" ixy="-1.1274522377224799409e-13"  ixz="6.8469916098829907885e-14" iyy="0.0014427406115900950553" iyz="1.0757148651831192603e-15" izz="0.0010576576696193994674" />
 </inertial>
 </link>
@@ -533,7 +533,7 @@
 <parent link="leg4_link3" />
 <child link="leg4_wheel" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" />
+<limit effort="80" velocity="20" />
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -542,7 +542,7 @@
 <parent link="leg4_link2" />
 <child link="leg4_link3" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -551,7 +551,7 @@
 <parent link="leg4_link1" />
 <child link="leg4_link2" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-1.05" upper="1.05"/>
+<limit effort="80" velocity="20" lower="-1.05" upper="1.05"/>
 <joint_properties friction="0.0"/>
 </joint>
 
@@ -560,7 +560,7 @@
 <parent link="base_link" />
 <child link="leg4_link1" />
 <axis xyz="0 0 1"/>
-<limit effort="1" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
+<limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
 <joint_properties friction="0.0"/>
 </joint>
 

@@ -1,5 +1,5 @@
 # File units = meters
-mtllib hybriped - leg2_wheel.mtl
+mtllib hybriped-leg2_wheel.mtl
 g leg2_wheel
 v -0.0205 -0.0362745 -0.0318247 
 v -0.0205 -0.0294735 -0.0307098 

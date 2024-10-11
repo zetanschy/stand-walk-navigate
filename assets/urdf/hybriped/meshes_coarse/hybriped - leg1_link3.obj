@@ -1,5 +1,5 @@
 # File units = meters
-mtllib hybriped - leg1_link3.mtl
+mtllib hybriped-leg1_link3.mtl
 g leg1_link3
 v 0.0914741 -0.0753231 0.0192094 
 v 0.0914741 -0.0755804 0.0183907 

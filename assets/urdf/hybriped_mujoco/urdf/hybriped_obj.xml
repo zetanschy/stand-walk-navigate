@@ -1,0 +1,268 @@
+<mujoco model="quadruped">
+    <compiler angle="radian" meshdir="assets" texturedir="assets" autolimits="true"/>
+    <option cone="elliptic" impratio="100"/>
+
+    <default>
+        <default class="visual">
+            <geom group="2" type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="collision">
+            <geom group="3" type="mesh"/>
+        </default>
+    </default>
+    <asset>
+        <!-- Materials -->
+        <material name="0.000000_0.000000_0.000000_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.0000 0.0000 0.0000 1"/>
+        <material name="0.392157_0.000000_0.000000_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.3922 0.0000 0.0000 1"/>
+        <material name="0.000000_0.600000_0.000000_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.0000 0.6 0.0000 1"/>
+        <material name="0.807843_0.843137_0.905882_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.8078 0.8431 0.9059 1"/>
+        <material name="0.917647_0.917647_0.917647_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.9176 0.9176 0.9176 1"/>
+        <material name="0.090196_0.090196_0.090196_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.0902 0.0902 0.0902 1"/>
+        <material name="0.498039_0.498039_0.498039_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.498 0.498 0.498 1"/>
+        <material name="0.039216_0.129412_0.000000_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.03922 0.1294 0.0000 1"/>
+        <material name="0.250980_0.250980_0.250980_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.251 0.251 0.251 1"/>
+        <material name="0.552941_0.552941_0.552941_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.5529 0.5529 0.5529 1"/>
+        <material name="0.627451_0.219608_0.152941_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.6275 0.2196 0.1529 1"/>
+        <material name="0.768627_0.207843_0.152941_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.7686 0.2078 0.1529 1"/>
+        <material name="0.768627_0.886275_0.952941_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.7686 0.8863 0.9529 1"/>
+        <material name="0.784314_0.000000_0.000000_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.7843 0.0000 0.0000 1"/>
+        <material name="0.901961_0.901961_0.901961_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.902 0.902 0.902 1"/>
+        <material name="0.909804_0.678431_0.137255_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.9098 0.6784 0.1373 1"/>
+        <material name="0.392157_0.392157_0.392157_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.3922 0.3922 0.3922 1"/>
+        <material name="0.980392_0.713725_0.003922_0.000000_0.000000" specular="0.0" shininess="0.0" rgba="0.9804 0.7137 0.003922 1"/>
+
+        <mesh file="hybriped-camera.obj"/>
+        
+        <mesh file="hybriped-base_link_0.obj"/>
+        <mesh file="hybriped-base_link_1.obj"/>
+        <mesh file="hybriped-base_link_2.obj"/>
+        <mesh file="hybriped-base_link_3.obj"/>
+        <mesh file="hybriped-base_link_4.obj"/>
+        <mesh file="hybriped-base_link_5.obj"/>
+        <mesh file="hybriped-base_link_6.obj"/>
+        <mesh file="hybriped-base_link_7.obj"/>
+        <mesh file="hybriped-base_link_8.obj"/>
+        <mesh file="hybriped-base_link_9.obj"/>
+        <mesh file="hybriped-base_link_10.obj"/>
+        <mesh file="hybriped-base_link_11.obj"/>
+        <mesh file="hybriped-base_link_12.obj"/>
+
+        <mesh file="hybriped-connector.obj"/>
+
+        <mesh file="hybriped-leg1_link1_0.obj"/>
+        <mesh file="hybriped-leg1_link1_1.obj"/>
+        <mesh file="hybriped-leg1_link1_2.obj"/>
+        
+        <mesh file="hybriped-leg1_link2_0.obj"/>
+        <mesh file="hybriped-leg1_link2_1.obj"/>
+        <mesh file="hybriped-leg1_link2_2.obj"/>
+        <mesh file="hybriped-leg1_link2_3.obj"/>
+        <mesh file="hybriped-leg1_link2_4.obj"/>
+        <mesh file="hybriped-leg1_link2_5.obj"/>
+
+        <mesh file="hybriped-leg1_link3_0.obj"/>
+        <mesh file="hybriped-leg1_link3_1.obj"/>
+        <mesh file="hybriped-leg1_link3_2.obj"/>
+        
+        <mesh file="hybriped-leg1_wheel_0.obj"/>
+        <mesh file="hybriped-leg1_wheel_1.obj"/>
+        <mesh file="hybriped-leg1_wheel_2.obj"/>
+
+        <mesh file="hybriped-leg2_link1_0.obj"/>
+        <mesh file="hybriped-leg2_link1_1.obj"/>
+        <mesh file="hybriped-leg2_link1_2.obj"/>
+        
+        <mesh file="hybriped-leg2_link2_0.obj"/>
+        <mesh file="hybriped-leg2_link2_1.obj"/>
+        <mesh file="hybriped-leg2_link2_2.obj"/>
+        <mesh file="hybriped-leg2_link2_3.obj"/>
+        <mesh file="hybriped-leg2_link2_4.obj"/>
+        <mesh file="hybriped-leg2_link2_5.obj"/>
+
+        <mesh file="hybriped-leg2_link3_0.obj"/>
+        <mesh file="hybriped-leg2_link3_1.obj"/>
+        <mesh file="hybriped-leg2_link3_2.obj"/>
+        
+        <mesh file="hybriped-leg2_wheel_0.obj"/>
+        <mesh file="hybriped-leg2_wheel_1.obj"/>
+        <mesh file="hybriped-leg2_wheel_2.obj"/>
+
+        <mesh file="hybriped-leg3_link1_0.obj"/>
+        <mesh file="hybriped-leg3_link1_1.obj"/>
+        <mesh file="hybriped-leg3_link1_2.obj"/>
+        
+        <mesh file="hybriped-leg3_link2_0.obj"/>
+        <mesh file="hybriped-leg3_link2_1.obj"/>
+        <mesh file="hybriped-leg3_link2_2.obj"/>
+        <mesh file="hybriped-leg3_link2_3.obj"/>
+        <mesh file="hybriped-leg3_link2_4.obj"/>
+        <mesh file="hybriped-leg3_link2_5.obj"/>
+
+        <mesh file="hybriped-leg3_link3_0.obj"/>
+        <mesh file="hybriped-leg3_link3_1.obj"/>
+        <mesh file="hybriped-leg3_link3_2.obj"/>
+        
+        <mesh file="hybriped-leg3_wheel_0.obj"/>
+        <mesh file="hybriped-leg3_wheel_1.obj"/>
+        <mesh file="hybriped-leg3_wheel_2.obj"/>
+        
+        
+        <mesh file="hybriped-leg4_link1_0.obj"/>
+        <mesh file="hybriped-leg4_link1_1.obj"/>
+        <mesh file="hybriped-leg4_link1_2.obj"/>
+        
+        <mesh file="hybriped-leg4_link2_0.obj"/>
+        <mesh file="hybriped-leg4_link2_1.obj"/>
+        <mesh file="hybriped-leg4_link2_2.obj"/>
+        <mesh file="hybriped-leg4_link2_3.obj"/>
+        <mesh file="hybriped-leg4_link2_4.obj"/>
+        <mesh file="hybriped-leg4_link2_5.obj"/>
+
+        <mesh file="hybriped-leg4_link3_0.obj"/>
+        <mesh file="hybriped-leg4_link3_1.obj"/>
+        <mesh file="hybriped-leg4_link3_2.obj"/>
+        
+        <mesh file="hybriped-leg4_wheel_0.obj"/>
+        <mesh file="hybriped-leg4_wheel_1.obj"/>
+        <mesh file="hybriped-leg4_wheel_2.obj"/>
+    </asset>
+    <worldbody>
+        <geom pos="0.000369073 0.409128 -0.207308" quat="7.85224e-09 4.87282e-09 0.851611 0.524175" material="0.392157_0.392157_0.392157_0.000000_0.000000" mesh="hybriped-camera" class="visual"/>
+        
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_0" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_1" material="0.039216_0.129412_0.000000_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_2" material="0.627451_0.219608_0.152941_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_3" material="0.909804_0.678431_0.137255_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_4" material="0.768627_0.207843_0.152941_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_5" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_6" material="0.784314_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_7" material="0.250980_0.250980_0.250980_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_8" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_9" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_10" material="0.552941_0.552941_0.552941_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_11" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual"/>
+        <geom pos="-3.73124e-05 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" type="mesh" mesh="hybriped-base_link_12" material="0.768627_0.886275_0.952941_0.000000_0.000000" class="visual"/>
+
+        <geom pos="-0.000700266 -0.275553 -0.246548" quat="0.707107 0.707107 -8.76709e-09 -2.92237e-09" material="0.980392_0.713725_0.003922_0.000000_0.000000" mesh="hybriped-connector" class="visual"/>
+        <body name="leg1_link1" pos="0.0749627 0.241947 -0.246548" quat="0.707107 0.707107 -8.0391e-09 -3.65036e-09">
+            <inertial pos="-0.000187507 2.97767e-06 -0.0614151" quat="0.999996 -3.67819e-05 0.00268779 -4.49205e-05" mass="2.20331" diaginertia="0.00316514 0.00211206 0.00153172" />
+            <joint name="l1_j1" pos="0 0 0" axis="0 0 1" limited="true" range="-0.523599 0.523599" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg1_link1_0" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg1_link1_1" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg1_link1_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+            <body name="leg1_link2" pos="0.016 0 -0.0667453" quat="0.405309 -0.579417 -0.405309 0.579417">
+                <inertial pos="-0.021526 0.0085958 -0.0436241" quat="0.139598 0.621159 -0.1214 0.761535" mass="0.659293" diaginertia="0.00278486 0.00257886 0.00060308" />
+                <joint name="l1_j2" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_0" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_1" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_2" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_3" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_4" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg1_link2_5" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+                <body name="leg1_link3" pos="-0.18611 0.0732323 -0.085988" quat="0 0.877583 -0.479426 0">
+                    <inertial pos="-0.162776 0.107797 -0.0157458" quat="0.625364 0.620477 0.333295 0.335921" mass="1.45388" diaginertia="0.00619735 0.00562241 0.00169391" />
+                    <joint name="l1_j3" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_0" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_1" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_0" class="collision"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_1" class="collision"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg1_link3_2" class="collision"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_0" material="0.498039_0.498039_0.498039_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_1" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_2" material="0.090196_0.090196_0.090196_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_0" class="collision"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_1" class="collision"/>
+                    <geom pos="-0.14671 0.103906 -0.0158546" quat="0.379928 -0.596368 -0.379928 -0.596368" type="mesh" mesh="hybriped-leg1_wheel_2" class="collision"/>
+                </body>
+            </body>
+        </body>
+        <body name="leg2_link1" pos="-0.0750373 0.241947 -0.246548" quat="3.65034e-09 -8.03912e-09 -0.707107 0.707107">
+            <inertial pos="-0.000187507 2.97767e-06 -0.0614151" quat="0.999996 -3.67819e-05 0.00268779 -4.49205e-05" mass="2.20331" diaginertia="0.00316514 0.00211206 0.00153172" />
+            <joint name="l2_j1" pos="0 0 0" axis="0 0 1" limited="true" range="-0.523599 0.523599" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg2_link1_0" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg2_link1_1" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg2_link1_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+            <body name="leg2_link2" pos="0.016 0 -0.0667453" quat="0.589368 0.390699 -0.589368 -0.390699">
+                <inertial pos="-0.021526 0.0085958 -0.0436241" quat="0.139598 0.621159 -0.1214 0.761535" mass="0.659293" diaginertia="0.00278486 0.00257886 0.00060308" />
+                <joint name="l2_j2" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_0" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_1" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_2" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_3" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_4" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg2_link2_5" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+                <body name="leg2_link3" pos="-0.18611 0.0732323 -0.085988" quat="0 -0.896052 0.443948 0">
+                    <inertial pos="-0.162776 0.107797 -0.0157458" quat="0.625364 0.620477 0.333295 0.335921" mass="1.45388" diaginertia="0.00619735 0.00562241 0.00169391" />
+                    <joint name="l2_j3" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg2_link3_0" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg2_link3_1" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual"/>
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg2_link3_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.190451 0.15681 -0.0158546" quat="0.701709 0.0872045 -0.701709 0.0872045" type="mesh" mesh="hybriped-leg2_wheel_0" material="0.498039_0.498039_0.498039_0.000000_0.000000" class="visual" />
+                    <geom pos="-0.190451 0.15681 -0.0158546" quat="0.701709 0.0872045 -0.701709 0.0872045" type="mesh" mesh="hybriped-leg2_wheel_1" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual" />
+                    <geom pos="-0.190451 0.15681 -0.0158546" quat="0.701709 0.0872045 -0.701709 0.0872045" type="mesh" mesh="hybriped-leg2_wheel_2" material="0.090196_0.090196_0.090196_0.000000_0.000000" class="visual" />
+                </body>
+            </body>
+        </body>
+        <body name="leg3_link1" pos="-0.0750373 -0.143053 -0.246548" quat="8.03914e-09 3.65032e-09 0.707107 0.707107">
+            <inertial pos="-0.000187507 2.97767e-06 -0.0614151" quat="0.999996 -3.67819e-05 0.00268779 -4.49205e-05" mass="2.20331" diaginertia="0.00316514 0.00211206 0.00153172" />
+            <joint name="l3_j1" pos="0 0 0" axis="0 0 1" limited="true" range="-0.523599 0.523599" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg3_link1_0" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg3_link1_1" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual"/>
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg3_link1_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual"/>
+            <body name="leg3_link2" pos="0.016 0 -0.0667453" quat="0.390699 -0.589368 -0.390699 0.589368">
+                <inertial pos="-0.021526 0.0085958 -0.0436241" quat="0.139598 0.621159 -0.1214 0.761535" mass="0.659293" diaginertia="0.00278486 0.00257886 0.00060308" />
+                <joint name="l3_j2" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_0" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_1" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_2" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_3" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_4" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg3_link2_5" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual" />
+                <body name="leg3_link3" pos="-0.18611 0.0732323 -0.085988" quat="0 0.896052 -0.443948 0">
+                    <inertial pos="-0.162776 0.107797 -0.0157458" quat="0.625364 0.620477 0.333295 0.335921" mass="1.45388" diaginertia="0.00619735 0.00562241 0.00169391" />
+                    <joint name="l3_j3" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg3_link3_0" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg3_link3_1" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg3_link3_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual" />
+                    <geom pos="-0.218824 0.124934 -0.0158546" quat="-0.531685 -0.466166 0.531685 -0.466166" type="mesh" mesh="hybriped-leg3_wheel_0" material="0.498039_0.498039_0.498039_0.000000_0.000000" class="visual" />
+                    <geom pos="-0.218824 0.124934 -0.0158546" quat="-0.531685 -0.466166 0.531685 -0.466166" type="mesh" mesh="hybriped-leg3_wheel_1" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual" />
+                    <geom pos="-0.218824 0.124934 -0.0158546" quat="-0.531685 -0.466166 0.531685 -0.466166" type="mesh" mesh="hybriped-leg3_wheel_2" material="0.090196_0.090196_0.090196_0.000000_0.000000" class="visual" />
+                </body>
+            </body>
+        </body>
+        <body name="leg4_link1" pos="0.0749627 -0.143053 -0.246548" quat="0.707107 -0.707107 3.6503e-09 -8.03916e-09">
+            <inertial pos="-0.000187507 2.97767e-06 -0.0614151" quat="0.999996 -3.67819e-05 0.00268779 -4.49205e-05" mass="2.20331" diaginertia="0.00316514 0.00211206 0.00153172" />
+            <joint name="l4_j1" pos="0 0 0" axis="0 0 1" limited="true" range="-0.523599 0.523599" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg4_link1_0" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg4_link1_1" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual" />
+            <geom pos="0.000235203 0.106894 0.0264697" quat="0 -1 0 0" type="mesh" mesh="hybriped-leg4_link1_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual" />
+            <body name="leg4_link2" pos="0.016 0 -0.0667453" quat="0.579417 0.405309 -0.579417 -0.405309">
+                <inertial pos="-0.021526 0.0085958 -0.0436241" quat="0.139598 0.621159 -0.1214 0.761535" mass="0.659293" diaginertia="0.00278486 0.00257886 0.00060308" />
+                <joint name="l4_j2" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_0" material="0.000000_0.600000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_1" material="0.807843_0.843137_0.905882_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_2" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_3" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_4" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                <geom pos="-0.106894 0.093215 0.0157648" quat="0.5 0.5 0.5 -0.5" type="mesh" mesh="hybriped-leg4_link2_5" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual" />
+                <body name="leg4_link3" pos="-0.18611 0.0732323 -0.085988" quat="0 0.877583 -0.479426 0">
+                    <inertial pos="-0.162776 0.107797 -0.0157458" quat="0.625364 0.620477 0.333295 0.335921" mass="1.45388" diaginertia="0.00619735 0.00562241 0.00169391" />
+                    <joint name="l4_j3" pos="0 0 0" axis="0 0 1" limited="true" range="-1.05 1.05" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_0" material="0.000000_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_1" material="0.392157_0.000000_0.000000_0.000000_0.000000" class="visual" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_2" material="0.917647_0.917647_0.917647_0.000000_0.000000" class="visual" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_0" class="collision" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_1" class="collision" />
+                    <geom pos="0.0792158 -0.0199827 -0.101474" quat="0.5 -0.5 -0.5 -0.5" type="mesh" mesh="hybriped-leg4_link3_2" class="collision" />
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_0" material="0.498039_0.498039_0.498039_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_1" material="0.901961_0.901961_0.901961_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_2" material="0.090196_0.090196_0.090196_0.000000_0.000000" class="visual"/>
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_0" class="collision"/>
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_1" class="collision"/>
+                    <geom pos="-0.168153 0.0842571 -0.0158546" quat="-0.122788 0.696364 0.122788 0.696364" type="mesh" mesh="hybriped-leg4_wheel_2" class="collision"/>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

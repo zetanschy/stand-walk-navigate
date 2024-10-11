@@ -1,0 +1,11 @@
+[submodule "legged_gym"]
+	path = legged_gym
+	url = https://github.com/leggedrobotics/legged_gym
+
+[submodule "rl-x"]
+	path = RL-X
+	url = https://github.com/nico-bohlinger/RL-X
+
+[submodule "one_policy_to_run_them_all"]
+	path = RL-X/one_policy_to_run_them_all
+	url = https://github.com/nico-bohlinger/one_policy_to_run_them_all

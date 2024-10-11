@@ -358,6 +358,7 @@ def compute_anymal_reward(
     up_proj = up_vec[:, 2]
     up_reward = torch.zeros_like(rew_torque)
     up_reward = torch.where(up_proj > 0.9, up_reward + rew_scales['up_scale'], up_reward)
+    #print(torch.stack((rew_lin_vel_xy, rew_ang_vel_z, rew_torque, up_reward))
 
     total_reward = rew_lin_vel_xy + rew_ang_vel_z + rew_torque + up_reward
     total_reward = torch.clip(total_reward, 0., None)

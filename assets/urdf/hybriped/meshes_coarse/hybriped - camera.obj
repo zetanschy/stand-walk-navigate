@@ -1,5 +1,5 @@
 # File units = meters
-mtllib hybriped - camera.mtl
+mtllib hybriped-camera.mtl
 g camera
 v 0.000432476 -0.00925117 -0.0360862 
 v 0.00127721 -0.00926597 -0.0359009 
