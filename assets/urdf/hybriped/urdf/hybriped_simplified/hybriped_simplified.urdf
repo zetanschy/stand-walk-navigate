@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="hybriped_simplified">
+  <joint name="l1_j1" type="revolute">
+    <origin xyz="0.0749627 0.2419473 -0.2465478" rpy="1.5707964 -0. -0. "/>
+    <parent link="base_link"/>
+    <child link="leg1_link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.5235988" upper="0.5235988" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l1_j2" type="revolute">
+    <origin xyz="0.016 0. -0.0667453" rpy="-1.5707964 0.3499999 1.5707964"/>
+    <parent link="leg1_link1"/>
+    <child link="leg1_link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l1_j3" type="revolute">
+    <origin xyz="-0.1861103 0.0732323 -0.085988 " rpy="-3.1415925 0. -1. "/>
+    <parent link="leg1_link2"/>
+    <child link="leg1_link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l1_wheel" type="fixed">
+    <origin xyz="-0.1811501 0.1199654 -0.0563546" rpy="3.1415925 0. -0.4363323"/>
+    <parent link="leg1_link3"/>
+    <child link="leg1_wheel"/>
+  </joint>
+  <joint name="l2_j1" type="revolute">
+    <origin xyz="-0.0750373 0.2419473 -0.2465478" rpy="-1.5707964 0. -3.1415925"/>
+    <parent link="base_link"/>
+    <child link="leg2_link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.5235988" upper="0.5235988" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l2_j2" type="revolute">
+    <origin xyz="0.016 0. -0.0667453" rpy="1.5707964 -0.4 -1.5707964"/>
+    <parent link="leg2_link1"/>
+    <child link="leg2_link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l2_j3" type="revolute">
+    <origin xyz="-0.1861103 0.0732323 -0.085988 " rpy="3.1415925 0. -0.92 "/>
+    <parent link="leg2_link2"/>
+    <child link="leg2_link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l2_wheel" type="fixed">
+    <origin xyz="-0.1811501 0.1199654 -0.0563546" rpy="3.1415925 0. 1.8180773"/>
+    <parent link="leg2_link3"/>
+    <child link="leg2_wheel"/>
+  </joint>
+  <joint name="l3_j1" type="revolute">
+    <origin xyz="-0.0750373 -0.1430527 -0.2465478" rpy="1.5707964 0. -3.1415925"/>
+    <parent link="base_link"/>
+    <child link="leg3_link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.5235988" upper="0.5235988" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l3_j2" type="revolute">
+    <origin xyz="0.016 0. -0.0667453" rpy="-1.5707964 0.4 1.5707964"/>
+    <parent link="leg3_link1"/>
+    <child link="leg3_link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l3_j3" type="revolute">
+    <origin xyz="-0.1861103 0.0732323 -0.085988 " rpy="-3.1415925 0. -0.92 "/>
+    <parent link="leg3_link2"/>
+    <child link="leg3_link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l3_wheel" type="fixed">
+    <origin xyz="-0.1811501 0.1199654 -0.0563546" rpy="-3.1415925 -0. 3.0104618"/>
+    <parent link="leg3_link3"/>
+    <child link="leg3_wheel"/>
+  </joint>
+  <joint name="l4_j1" type="revolute">
+    <origin xyz="0.0749627 -0.1430527 -0.2465478" rpy="-1.5707964 -0. -0. "/>
+    <parent link="base_link"/>
+    <child link="leg4_link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.5235988" upper="0.5235988" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l4_j2" type="revolute">
+    <origin xyz="0.016 0. -0.0667453" rpy="1.5707964 -0.3499999 -1.5707964"/>
+    <parent link="leg4_link1"/>
+    <child link="leg4_link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l4_j3" type="revolute">
+    <origin xyz="-0.1861103 0.0732323 -0.085988 " rpy="-3.1415925 0. -1. "/>
+    <parent link="leg4_link2"/>
+    <child link="leg4_link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.0499999" upper="1.0499999" effort="80." velocity="20.000001"/>
+  </joint>
+  <joint name="l4_wheel" type="fixed">
+    <origin xyz="-0.1811501 0.1199654 -0.0563546" rpy="-3.1415925 0. -1.2217305"/>
+    <parent link="leg4_link3"/>
+    <child link="leg4_wheel"/>
+  </joint>
+  <joint name="root_joint" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="quadruped"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="17.5278587"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0003691 0.4091282 -0.2073084" rpy="2.0381005 0. -3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/base_link_visuals_mesh_0.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0000373 -0.2755527 -0.2465478" rpy="1.5707964 -0. -0. "/>
+      <geometry>
+        <mesh filename="meshes/base_link_visuals_mesh_1.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0007003 -0.2755527 -0.2465478" rpy="1.5707964 -0. -0. "/>
+      <geometry>
+        <mesh filename="meshes/mesh_2.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0003691 0.4091282 -0.2073084" rpy="2.0381005 0. -3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/base_link_collisions_mesh_0.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0.05 -0.24" rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.2 0.35 0.2 "/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0003691 0.4091282 -0.2073084" rpy="2.0381005 0. -3.1415925"/>
+      <geometry>
+        <mesh filename="meshes/base_link_collisions_mesh_0.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0. 0.05 -0.24" rpy="0. 0. 0."/>
+      <geometry>
+        <box size="0.2 0.35 0.2 "/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg1_link1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="2.2033088"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0002352 0.1068944 0.0264697" rpy="3.1415925 0. 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_link1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="leg1_link2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.6592925"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_link2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg1_link3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.3038781"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_link3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg1_wheel">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="1.1593044"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0. -0.0405" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg1_wheel_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg2_link1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="2.2033088"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0002352 0.1068944 0.0264697" rpy="3.1415925 0. 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="leg2_link2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.6592925"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg2_link3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.3038781"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg2_wheel">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="1.1593044"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0. -0.0405" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg2_wheel_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg3_link1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="2.2033088"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0002352 0.1068944 0.0264697" rpy="3.1415925 0. 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="leg3_link2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.6592925"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg3_link3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.3038781"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg3_wheel">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="1.1593044"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0. -0.0405" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg3_wheel_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg4_link1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="2.2033088"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0002352 0.1068944 0.0264697" rpy="3.1415925 0. 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="leg4_link2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.6592925"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.1068944 0.093215 0.0157648" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg4_link3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.3038781"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0792158 -0.0199827 -0.1014741" rpy="-1.5707964 -1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_link3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="leg4_wheel">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="1.1593044"/>
+      <inertia ixx="0." ixy="0." ixz="0." iyy="0." iyz="0." izz="0."/>
+    </inertial>
+    <visual>
+      <origin xyz="0.038 0. -0.0405" rpy="1.5707964 1.5707963 0. "/>
+      <geometry>
+        <mesh filename="meshes/leg4_wheel_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0.04" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="quadruped"/>
+</robot>
