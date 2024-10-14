@@ -32,8 +32,8 @@ class AssetDesc:
 
 
 asset_descriptors = [
-    AssetDesc("urdf/bittle/urdf/bittle.urdf", False),
-    AssetDesc("urdf/hybriped/urdf/hybriped.urdf", False)
+    AssetDesc("urdf/a1/urdf/a1.urdf", True),
+    AssetDesc("urdf/hybriped/urdf/hybriped_simplified_limits.urdf", False)
 ]
 
 
@@ -41,7 +41,7 @@ asset_descriptors = [
 args = gymutil.parse_arguments(
     description="Joint monkey: Animate degree-of-freedom ranges",
     custom_parameters=[
-        {"name": "--asset_id", "type": int, "default": 0, "help": "Asset id (0 - %d)" % (len(asset_descriptors) - 1)},
+        {"name": "--asset_id", "type": int, "default": 1, "help": "Asset id (0 - %d)" % (len(asset_descriptors) - 1)},
         {"name": "--speed_scale", "type": float, "default": 1.0, "help": "Animation speed scale"},
         {"name": "--show_axis", "action": "store_true", "help": "Visualize DOF axis"}])
 
