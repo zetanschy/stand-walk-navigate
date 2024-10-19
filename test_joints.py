@@ -98,7 +98,6 @@ asset = gym.load_asset(sim, asset_root, asset_file, asset_options)
 
 # get array of DOF names
 dof_names = gym.get_asset_dof_names(asset)
-print(dof_names)
 # get array of DOF properties
 dof_props = gym.get_asset_dof_properties(asset)
 
