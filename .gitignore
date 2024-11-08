@@ -1,2 +1,4 @@
 runs/
 */__pycache__/
+isaac-sim-code/models/*
+assets/usd/*
