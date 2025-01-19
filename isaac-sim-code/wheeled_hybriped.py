@@ -61,7 +61,7 @@ class WheeledHybriped:
         
 
         # Policy
-        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/Oct13_09-13-21_Mesh_Cylinder/policy.pt")[2]
+        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-dog_regular/policy.pt")[2]
 
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)

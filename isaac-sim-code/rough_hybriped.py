@@ -65,7 +65,7 @@ class Hybriped:
         #Ray tracer
         height_scanner = RayCasterCfg(
             prim_path="/World/Hybriped/quadruped/base_link",
-            offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 20.0)),
+            offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 0.0)),
             attach_yaw_only=True,
             debug_vis=True,
             pattern_cfg=patterns.GridPatternCfg(resolution=0.1, size=[1.6, 1.0]),
@@ -78,7 +78,7 @@ class Hybriped:
         self.height_scanner = RayCaster(cfg=height_scanner)
 
         # Policy
-        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/Oct22_18-33-47_Mesh_Cylinder_MultiTerrain_GAIT1_free_Autocollision/policy.pt")[2]
+        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-rabbit_irregular/policy.pt")[2]
 
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)
@@ -91,10 +91,10 @@ class Hybriped:
         self._height_measurements_scale = 5.0
         
         self._action_scale = 0.5
-        self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, -0.9, 0.9, 0.7, -0.7, -0.7, 0.7])) #GAIT 1
+        #self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, -0.9, 0.9, 0.7, -0.7, -0.7, 0.7])) #GAIT 1
         #self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, 1.4, -1.4, 0.7, -0.7, 2.2, -2.2])) #GAIT 3
         #self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 1.2, -1.2, 0.7, -0.7, 2.2, -2.2])) #GAIT 3
-
+        self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 1.2, -1.2, 0.7, -0.7, 2.2, -2.2]))
         self._previous_action = np.zeros(12)
         self._policy_counter = 0
 

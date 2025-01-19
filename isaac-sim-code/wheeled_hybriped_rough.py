@@ -50,6 +50,7 @@ class WheeledHybripedRough:
         self._stage = get_current_stage()
         self._prim_path = prim_path
         self.locomotion_mode = None #0: Wheeled, 1: Legged
+        self.recovery_mode = 0
         prim = get_prim_at_path(self._prim_path)
         self.use_height_info = perception
         self.gait = gait
@@ -69,14 +70,16 @@ class WheeledHybripedRough:
             #Ray tracer
             height_scanner = RayCasterCfg(
                 prim_path="/World/wheeled_hybriped/quadruped/base_link",
-                offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 20.0)),
+                offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 0.0)),
                 attach_yaw_only=True,
                 debug_vis=True,
                 pattern_cfg=patterns.GridPatternCfg(resolution=0.1, size=[1.6, 1.0]),
-                mesh_prim_paths=["/World/terrain/mesh"],
+                #mesh_prim_paths=["/World/terrain/mesh"],
                 #mesh_prim_paths=["/World/terrain/Flat"],
-                #mesh_prim_paths=["/World/wheeled_hybriped/GroundPlane"],
-                #mesh_prim_paths=["/World/terrain/terrain"],
+                #mesh_prim_paths=["/World/Warehouse/GroundPlane"],
+                mesh_prim_paths=["/World/terrain/terrain"],
+                #mesh_prim_paths=["/World/terrain/FrontStair"],
+
             )
 
             self.height_scanner = RayCaster(cfg=height_scanner)
@@ -86,6 +89,11 @@ class WheeledHybripedRough:
 
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)
+
+        #Recovery model
+        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/recovery_behaviour/policy_1.pt")[2]
+        file = io.BytesIO(memoryview(file_content).tobytes())
+        self._policy_recovery = torch.jit.load(file)
 
         # Policy Scales
         self._base_vel_lin_scale = 2
@@ -101,6 +109,8 @@ class WheeledHybripedRough:
         self._default_joint_pos = self._gait_poses[gait]
         self._previous_action = np.zeros(12)
         self._policy_counter = 0
+        self._recovery_counter = 0
+        self._activate_recovery_counter = 0
 
         self._stiffness = 100.0
         self._damping = 4.0
@@ -125,6 +135,46 @@ class WheeledHybripedRough:
         # to
         #['l1_j1', 'l2_j1', 'l3_j1', 'l4_j1', 'l1_j2', 'l2_j2', 'l3_j2', 'l4_j2', 'l1_j3', 'l2_j3', 'l3_j3', 'l4_j3', 'l1_wheel', 'l2_wheel', 'l3_wheel', 'l4_wheel']
         return np.array([array[0], array[3], array[6], array[9], array[1], array[4], array[7], array[10], array[2], array[5], array[8], array[11]])
+    
+    def _compute_recovery_observation(self):
+        lin_vel_I = self.robot.get_linear_velocity()
+        ang_vel_I = self.robot.get_angular_velocity()
+        pos_IB, q_IB = self.robot.get_world_pose()
+
+        R_IB = quat_to_rot_matrix(q_IB)
+        R_BI = R_IB.transpose()
+        lin_vel_b = np.matmul(R_BI, lin_vel_I)
+        ang_vel_b = np.matmul(R_BI, ang_vel_I)
+        gravity_b = np.matmul(R_BI, np.array([0.0, 0.0, -1.0]))
+
+        obs = np.zeros(45)
+        
+        # Base lin vel
+        obs[:3] = self._base_vel_lin_scale * lin_vel_b
+        # Base ang vel
+        obs[3:6] = self._base_vel_ang_scale * ang_vel_b
+        # Gravity
+        obs[6:9] = gravity_b
+
+        # Joint states
+        self.last_wheel_vel = self.current_wheel_vel
+        self.last_wheel_pos = self.current_wheel_pos
+
+        self.dof_pos = self.robot.get_joint_positions()
+        self.dof_vel = self.robot.get_joint_velocities()
+
+        self.current_joint_pos = self.map_dofs_sim_to_gym(self.dof_pos)
+        self.current_joint_vel = self.map_dofs_sim_to_gym(self.dof_vel)
+        self.current_wheel_pos = self.dof_pos[-4:]
+        self.current_wheel_vel = self.dof_vel[-4:]
+
+        obs[9:21] = self.current_joint_pos * self._dof_pos_scale
+        obs[21:33] = self.current_joint_vel * self._dof_vel_scale
+
+        # Previous Action
+        obs[33:45] = self._previous_action
+
+        return np.clip(obs, -self.clip_observations, self.clip_observations)
     
     def _compute_observation(self, command):
         """
@@ -208,15 +258,19 @@ class WheeledHybripedRough:
     def compute_vel_four_wheeled(self, command):
         '''L (float): Distance between the front and rear wheels (wheelbase) (m).
            W (float): Distance between the left and right wheels (track width) (m).'''
-        v, w = command[0]*15, command[1]*20
-        L = 1
-        W = 0.3
+        v, w = command[0]*15, command[1]*30
+        L = 0.5185
+        W = 0.25
 
-        v_fl = v - (L / 2) * w + (W / 2) * w
-        v_fr = v + (L / 2) * w + (W / 2) * w
-        v_rl = v - (L / 2) * w - (W / 2) * w
-        v_rr = v + (L / 2) * w - (W / 2) * w
-        
+        v_fr = v - (L / 2) * w + (W / 2) * w
+        v_fl = v + (L / 2) * w + (W / 2) * w
+        v_rr = v - (L / 2) * w - (W / 2) * w
+        v_rl = v + (L / 2) * w - (W / 2) * w
+        # v_fl = v - (W / 2) * w
+        # v_fr = v + (W / 2) * w
+        # v_rl = v_fl
+        # v_rr = v_fr
+
         return -np.array([v_fr, v_fl, v_rl, v_rr])
 
 
@@ -251,6 +305,25 @@ class WheeledHybripedRough:
             dof_torques = np.concatenate((joint_torques, wheel_torques))
 
             self.robot.set_joint_efforts(dof_torques)
+    
+    def recover(self):
+        if self._activate_recovery_counter>400:
+            if self._recovery_counter % 4 == 0:
+                obs = self._compute_recovery_observation()
+                with torch.no_grad():
+                    obs = torch.from_numpy(obs).view(1, -1).float()
+                    self.action = self._policy_recovery(obs).detach().view(-1).numpy()
+                self._previous_action = self.action.copy()
+            joint_torques = self.map_dofs_gym_to_sim(self.compute_torques(self.action))
+            wheel_torques = np.zeros(4)#self.compute_wheel_torques(np.zeros(4))
+            
+            dof_torques = np.concatenate((joint_torques, wheel_torques))
+            
+            self.robot.set_joint_efforts(dof_torques)
+            self._recovery_counter += 1
+        else:
+            self.robot.set_joint_efforts(np.zeros(16))
+        self._activate_recovery_counter += 1
             
     def initialize(self, physics_sim_view=None) -> None:
         """

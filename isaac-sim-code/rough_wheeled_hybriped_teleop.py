@@ -21,6 +21,23 @@ args_cli = parser.parse_args()
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
+# import carb
+# from omni.isaac.core.utils.extensions import enable_extension
+# from omni.isaac.core.utils.carb import set_carb_setting
+
+# # settings interface
+# carb_settings = carb.settings.get_settings()
+# # set values
+# set_carb_setting(carb_settings, "/app/livestream/enabled", True)
+# set_carb_setting(carb_settings, "/app/window/drawMouse", True)
+# set_carb_setting(carb_settings, "/app/livestream/proto", "ws")
+# set_carb_setting(carb_settings, "/app/livestream/websocket/framerate_limit", 120)
+# set_carb_setting(carb_settings, "/app/livestream/logLevel", "debug")
+# set_carb_setting(carb_settings, "/ngx/enabled", False)
+# # enable extensions for live stream
+# enable_extension("omni.kit.livestream.native")
+# enable_extension("omni.services.streaming.manager")
+
 import carb
 import numpy as np
 import omni.appwindow  # Contains handle to keyboard
@@ -32,7 +49,7 @@ from omni.isaac.lab.utils.timer import Timer
 import torch
 
 class Hybriped_runner(object):
-    def __init__(self, physics_dt, render_dt, perception, gait) -> None:
+    def __init__(self, physics_dt, render_dt, perception, gait, fallen=False) -> None:
         """
         creates the simulation world with preset physics_dt and render_dt and creates an anymal robot inside the warehouse
 
@@ -52,17 +69,27 @@ class Hybriped_runner(object):
             # spawn warehouse scene
             prim = define_prim("/World/Warehouse", "Xform")
             asset_path = assets_root_path + "/Isaac/Environments/Simple_Warehouse/warehouse.usd"
+            #asset_path = assets_root_path + "/Isaac/Environments/Hospital/hospital.usd"
         else:
             prim = define_prim("/World/terrain", "Xform")
-            asset_path = "/home/zetans/Desktop/rl_hybriped/assets/usd/terrains/rough_terrain.usd"
-            
+            asset_path = "/home/zetans/Desktop/rl_hybriped/assets/usd/terrains/terrainv2.usd"
+        
+        # prim = define_prim("/World/Warehouse", "Xform")
+        # asset_path = assets_root_path + "/Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd"
+        
         prim.GetReferences().AddReference(asset_path)
         self.perception = perception
+
+        if fallen:
+            orientation = np.array([0, 1, 0, 0])
+        else:
+            orientation = None
 
         self.hybriped = WheeledHybripedRough(
             prim_path="/World/wheeled_hybriped",
             name="wheeled_hybriped",
-            position=np.array([0, 0, 0.75]),
+            position=np.array([-0.5, 0, 0.75]),
+            orientation=orientation,
             perception=perception,
             gait=gait
         )
@@ -85,6 +112,7 @@ class Hybriped_runner(object):
             "M": [0.0, 0.0, -1.0]
         }
         self.transition_command = "X"
+        self.recovery_command = "R"
         self.needs_reset = False
         self.first_step = True
 
@@ -112,7 +140,10 @@ class Hybriped_runner(object):
             self.needs_reset = False
             self.first_step = True
         else:
-            self.hybriped.advance(step_size, self._base_command)
+            if not self.hybriped.recovery_mode:
+                self.hybriped.advance(step_size, self._base_command)
+            else:
+                self.hybriped.recover()
 
     def run(self) -> None:
         """
@@ -158,8 +189,11 @@ class Hybriped_runner(object):
 
             if event.input.name==self.transition_command:
                 if self.hybriped.locomotion_mode is None:
-                    self.hybriped.locomotion_mode=0
+                    self.hybriped.locomotion_mode = 0
                 self.hybriped.locomotion_mode = 1-self.hybriped.locomotion_mode
+            
+            if event.input.name==self.recovery_command:
+                self.hybriped.recovery_mode = 1-self.hybriped.recovery_mode
 
         elif event.type == carb.input.KeyboardEventType.KEY_RELEASE:
             # on release, the command is decremented
@@ -176,10 +210,11 @@ def main():
     """
     physics_dt = 1 / 800.0 # (1/(200*decimation)) (1/200=0.005=dt -> isaac gym)
     render_dt = 1 / 60.0
-    perception = True
-    gait = "dog"
+    perception = False
+    gait = "rabbit"
+    fallen = False
 
-    runner = Hybriped_runner(physics_dt=physics_dt, render_dt=render_dt, perception=perception, gait=gait)
+    runner = Hybriped_runner(physics_dt=physics_dt, render_dt=render_dt, perception=perception, gait=gait, fallen=fallen)
     simulation_app.update()
     runner.setup()
     simulation_app.update()

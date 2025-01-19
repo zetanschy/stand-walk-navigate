@@ -9,7 +9,24 @@
 
 from isaacsim import SimulationApp
 
-simulation_app = SimulationApp({"headless": False})
+simulation_app = SimulationApp({"headless": True})
+
+import carb
+from omni.isaac.core.utils.extensions import enable_extension
+from omni.isaac.core.utils.carb import set_carb_setting
+
+# settings interface
+carb_settings = carb.settings.get_settings()
+# set values
+set_carb_setting(carb_settings, "/app/livestream/enabled", True)
+set_carb_setting(carb_settings, "/app/window/drawMouse", True)
+set_carb_setting(carb_settings, "/app/livestream/proto", "ws")
+set_carb_setting(carb_settings, "/app/livestream/websocket/framerate_limit", 120)
+set_carb_setting(carb_settings, "/app/livestream/logLevel", "debug")
+set_carb_setting(carb_settings, "/ngx/enabled", False)
+# enable extensions for live stream
+enable_extension("omni.kit.livestream.native")
+enable_extension("omni.services.streaming.manager")
 
 import carb
 import numpy as np
