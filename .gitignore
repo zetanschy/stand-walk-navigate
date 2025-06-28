@@ -1,6 +1,10 @@
 runs/
 */__pycache__/
-isaac-sim-code/models/*
+# Ignore all .pt files
+*.pt
+
+# But include only those with 'policy' in the name
+!*policy*.pt
 assets/usd/*
 .vscode
 recov
