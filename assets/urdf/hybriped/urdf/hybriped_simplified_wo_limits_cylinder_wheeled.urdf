@@ -146,7 +146,7 @@
         <parent link="leg1_link2" />
         <child link="leg1_link3" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -155,7 +155,7 @@
         <parent link="leg1_link1" />
         <child link="leg1_link2" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -164,7 +164,7 @@
         <parent link="base_link" />
         <child link="leg1_link1" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -268,7 +268,7 @@
         <parent link="leg2_link2" />
         <child link="leg2_link3" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -277,7 +277,7 @@
         <parent link="leg2_link1" />
         <child link="leg2_link2" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -286,7 +286,7 @@
         <parent link="base_link" />
         <child link="leg2_link1" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -390,7 +390,7 @@
         <parent link="leg3_link2" />
         <child link="leg3_link3" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -399,7 +399,7 @@
         <parent link="leg3_link1" />
         <child link="leg3_link2" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -408,7 +408,7 @@
         <parent link="base_link" />
         <child link="leg3_link1" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -512,7 +512,7 @@
         <parent link="leg4_link2" />
         <child link="leg4_link3" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -521,7 +521,7 @@
         <parent link="leg4_link1" />
         <child link="leg4_link2" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-3.14" upper="3.14"/>
         <joint_properties friction="0.0"/>
     </joint>
 
@@ -530,7 +530,7 @@
         <parent link="base_link" />
         <child link="leg4_link1" />
         <axis xyz="0 0 1"/>
-        <limit effort="80" velocity="20" />
+        <limit effort="80" velocity="20" lower="-0.52359877559829881566" upper="0.52359877559829881566"/>
         <joint_properties friction="0.0"/>
     </joint>
 </robot>

@@ -35,6 +35,8 @@ class WheeledHybripedRough:
         orientation: Optional[np.ndarray] = None,
         perception: Optional[bool] = False,
         gait: Optional[str] = "dog",
+        torque: Optional[int] = 80,
+        env: Optional[str] = "warehouse",
     ) -> None:
         """
         Initialize anymal robot, import policy and actuator network.
@@ -54,30 +56,38 @@ class WheeledHybripedRough:
         prim = get_prim_at_path(self._prim_path)
         self.use_height_info = perception
         self.gait = gait
+        self.torque = torque
 
         if not prim.IsValid():
             prim = define_prim(self._prim_path, "Xform")
             if usd_path:
                 prim.GetReferences().AddReference(usd_path)
             else:
-                asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder_wheeled/hybriped_simplified_wo_limits_cylinder_wheeled.usd"
-
+                if self.torque==80:
+                    asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder_wheeled/hybriped_simplified_wo_limits_cylinder_wheeled.usd"
+                elif self.torque==25:
+                    asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder_wheeled_25/hybriped_simplified_wo_limits_cylinder_wheeled_25_env.usd"
                 prim.GetReferences().AddReference(asset_path)
 
         self.robot = Articulation(prim_path=self._prim_path, name=name, position=position, orientation=orientation)
         
+        if env=="warehouse":
+            mesh_path = ["/World/Warehouse/GroundPlane"]
+        elif env=="irregular":
+            mesh_path = ["/World/terrain/terrain"]
+
         if perception:
             #Ray tracer
             height_scanner = RayCasterCfg(
                 prim_path="/World/wheeled_hybriped/quadruped/base_link",
                 offset=RayCasterCfg.OffsetCfg(pos=(0.0, 0.0, 0.0)),
                 attach_yaw_only=True,
-                debug_vis=True,
+                debug_vis=False,
                 pattern_cfg=patterns.GridPatternCfg(resolution=0.1, size=[1.6, 1.0]),
                 #mesh_prim_paths=["/World/terrain/mesh"],
                 #mesh_prim_paths=["/World/terrain/Flat"],
-                #mesh_prim_paths=["/World/Warehouse/GroundPlane"],
-                mesh_prim_paths=["/World/terrain/terrain"],
+                mesh_prim_paths=mesh_path,
+                ##mesh_prim_paths=["/World/terrain/terrain"],
                 #mesh_prim_paths=["/World/terrain/FrontStair"],
 
             )
@@ -85,13 +95,18 @@ class WheeledHybripedRough:
             self.height_scanner = RayCaster(cfg=height_scanner)
 
         # Policy
-        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-"+gait+"_"+str("irregular" if perception else "regular")+"/policy.pt")[2]
-
+        if self.torque==80:
+            file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-"+gait+"_"+str("irregular" if perception else "regular")+"/policy.pt")[2]
+        elif self.torque==25:
+            file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/torque_25/irregular_rabbit.pt")[2]
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)
 
         #Recovery model
-        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/recovery_behaviour/policy_1.pt")[2]
+        if self.torque==80:
+            file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/recovery_behaviour/policy_1.pt")[2]
+        else:
+            file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/torque_25/recovery.pt")[2]
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy_recovery = torch.jit.load(file)
 
@@ -244,32 +259,36 @@ class WheeledHybripedRough:
         actions = np.clip(actions, -self.clip_actions, self.clip_actions)
         actions_scaled = actions * self._action_scale
         torques = self._stiffness*(actions_scaled + self._default_joint_pos - self.current_joint_pos) - self._damping*self.current_joint_vel  
-        return np.clip(torques, -80.0, 80.0)
+        return np.clip(torques, -self.torque, self.torque)
     
     def compute_wheel_torques(self, target_vel):
         #torques = self._stiffness*(np.zeros(4) - self.current_wheel_pos) - self._damping*self.current_wheel_pos  
+        #torques = 0.4*(target_vel-self.current_wheel_vel)
         torques = 0.4*(target_vel-self.current_wheel_vel)
-        return np.clip(torques, -100.0, 100.0)
+        return np.clip(torques, -self.torque, self.torque)
     
     def compute_wheel_torques_position(self):
         torques = 100*(np.zeros(4) - self.current_wheel_pos) - 0*self.current_wheel_vel  
-        return np.clip(torques, -80.0, 80.0)
+        return np.clip(torques, -self.torque, self.torque)
     
     def compute_vel_four_wheeled(self, command):
         '''L (float): Distance between the front and rear wheels (wheelbase) (m).
            W (float): Distance between the left and right wheels (track width) (m).'''
-        v, w = command[0]*15, command[1]*30
         L = 0.5185
         W = 0.25
+        R = 0.0508
 
-        v_fr = v - (L / 2) * w + (W / 2) * w
-        v_fl = v + (L / 2) * w + (W / 2) * w
-        v_rr = v - (L / 2) * w - (W / 2) * w
-        v_rl = v + (L / 2) * w - (W / 2) * w
-        # v_fl = v - (W / 2) * w
-        # v_fr = v + (W / 2) * w
-        # v_rl = v_fl
-        # v_rr = v_fr
+        #v, w = command[0]*15, command[1]*30
+        # v_fr = v - (L / 2) * w + (W / 2) * w
+        # v_fl = v + (L / 2) * w + (W / 2) * w
+        # v_rr = v - (L / 2) * w - (W / 2) * w
+        # v_rl = v + (L / 2) * w - (W / 2) * w
+
+        v, w = command[0], command[1]
+        v_fl = (v - (W / 2) * w)/R
+        v_fr = (v + (W / 2) * w)/R
+        v_rl = v_fl
+        v_rr = v_fr
 
         return -np.array([v_fr, v_fl, v_rl, v_rr])
 

@@ -1,37 +1,73 @@
-import asyncio
+import sys
 import numpy as np
-from omni.isaac.core.world import World
-from omni.isaac.core.articulations import ArticulationView
-from omni.isaac.core.utils.nucleus import get_assets_root_path
-from omni.isaac.core.utils.stage import add_reference_to_stage
+from isaacsim import SimulationApp
 
-async def example():
-    if World.instance():
-        World.instance().clear_instance()
-    world=World()
-    await world.initialize_simulation_context_async()
-    world.scene.add_default_ground_plane()
+# ✅ Set simulation rates here
+PHYSICS_DT = 1.0 / 200     # physics step time
+SIM_DT = 1.0 / 60          # rendering (sim) step time
 
-    # add franka articulations
-    asset_path = get_assets_root_path() + "/Isaac/Robots/Franka/franka_alt_fingers.usd"
-    add_reference_to_stage(usd_path=asset_path, prim_path="/World/Franka_1")
-    add_reference_to_stage(usd_path=asset_path, prim_path="/World/Franka_2")
+# ✅ Your robot USD
+HYBRIPED_STAGE_PATH = "/World"
+HYBRIPED_USD_PATH = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0.usd"
 
-    # batch process articulations via an ArticulationView
-    frankas_view = ArticulationView(prim_paths_expr="/World/Franka_[1-2]", name="frankas_view")
-    world.scene.add(frankas_view)
-    await world.reset_async()
-    # set root body poses
-    new_positions = np.array([[-1.0, 1.0, 0], [1.0, 1.0, 0]])
-    frankas_view.set_world_poses(positions=new_positions)
-    # set the joint positions for each articulation
-    frankas_view.set_joint_positions(np.array([[1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
-                                                    [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]]))
-asyncio.ensure_future(example())
-_ = self._compute_observation(command)
-            joint_torques = self.map_dofs_gym_to_sim(self.compute_torques(np.zeros(12)))
-            wheel_torques = self.compute_wheel_torques(np.zeros(4))
-            
-            dof_torques = np.concatenate((joint_torques, wheel_torques))
+# ✅ Config with ROS 2 bridge enabled
+CONFIG = {
+    "renderer": "RayTracedLighting",
+    "headless": False,
+    "physics_dt": PHYSICS_DT,
+    "sim_dt": SIM_DT,
+    "ros2_bridge": True
+}
 
-            self.robot.set_joint_efforts(dof_torques)
+# ✅ Launch Isaac Sim
+simulation_app = SimulationApp(CONFIG)
+
+# Isaac Sim core imports
+import carb
+import omni.graph.core as og
+import usdrt.Sdf
+from pxr import Gf
+from omni.isaac.core import SimulationContext
+from omni.isaac.core.utils import extensions, prims, rotations, stage, viewports
+
+# ✅ Explicitly enable ROS 2 bridge extension
+extensions.enable_extension("omni.isaac.ros2_bridge")
+
+# ✅ Initialize simulation context
+simulation_app.update()
+simulation_context = SimulationContext(physics_dt=PHYSICS_DT, rendering_dt=SIM_DT, stage_units_in_meters=1.0)
+
+# ✅ Set camera view
+viewports.set_camera_view(
+    eye=np.array([1.5, 1.5, 1.0]),
+    target=np.array([0, 0, 0.5])
+)
+
+# ✅ Load your robot USD (assumes Action Graph and ROS nodes are inside the file)
+prims.create_prim(
+    HYBRIPED_STAGE_PATH,
+    "Xform",
+    usd_path=HYBRIPED_USD_PATH,
+)
+
+simulation_app.update()
+
+# ✅ Start simulation
+simulation_context.initialize_physics()
+simulation_context.play()
+
+while simulation_app.is_running():
+    simulation_context.step(render=True)
+
+    # ✅ Tick the ROS 2 Action Graph (required to trigger ROS2 pub/sub nodes)
+    try:
+        og.Controller.set(
+            og.Controller.attribute("/ActionGraph/OnImpulseEvent.state:enableImpulse"),
+            True
+        )
+    except Exception as e:
+        carb.log_warn(f"ROS 2 ActionGraph impulse tick failed: {e}")
+
+# ✅ Clean shutdown
+simulation_context.stop()
+simulation_app.close()

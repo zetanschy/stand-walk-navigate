@@ -55,16 +55,17 @@ class Hybriped:
             if usd_path:
                 prim.GetReferences().AddReference(usd_path)
             else:
-                #asset_path = assets_root_path + "/Isaac/Robots/ANYbotics/anymal_c.usd"
-                asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder/hybriped_simplified_wo_limits_cylinder.usd"
-
+                #asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder/hybriped_simplified_wo_limits_cylinder.usd"
+                #asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_rotated/final_rotated.usd"
+                asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_rotated/quadruped.usd"
+                
                 prim.GetReferences().AddReference(asset_path)
 
         self.robot = Articulation(prim_path=self._prim_path, name=name, position=position, orientation=orientation)
         
 
         # Policy
-        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/Oct13_09-13-21_Mesh_Cylinder/policy.pt")[2]
+        file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-rabbit_regular/policy_rotated.pt")[2]
 
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)
@@ -76,8 +77,8 @@ class Hybriped:
         self._dof_vel_scale = 0.05
         
         self._action_scale = 0.5
-        self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, -0.9, 0.9, 0.7, -0.7, -0.7, 0.7])) #GAIT 1
-        #self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, 1.4, -1.4, 0.7, -0.7, 2.2, -2.2])) #GAIT 3
+        #self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.7, -0.7, -0.9, 0.9, 0.7, -0.7, -0.7, 0.7])) #GAIT 1
+        self._default_joint_pos = self.map_dofs_sim_to_gym(np.array([0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 1.2, -1.2, 0.7, -0.7, 2.2, -2.2])) #GAIT 3
         
         self._previous_action = np.zeros(12)
         self._policy_counter = 0

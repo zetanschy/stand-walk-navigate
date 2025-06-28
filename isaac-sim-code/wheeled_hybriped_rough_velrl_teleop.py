@@ -44,9 +44,13 @@ import omni.appwindow  # Contains handle to keyboard
 from omni.isaac.core import World
 from omni.isaac.core.utils.prims import define_prim, get_prim_at_path
 from omni.isaac.nucleus import get_assets_root_path
-from wheeled_hybriped_rough import WheeledHybripedRough
+from hybriped.wheeled_hybriped_rough_velrl import *
+from omni.isaac.sensor import Camera
 from omni.isaac.lab.utils.timer import Timer
+import omni.isaac.core.utils.numpy.rotations as rot_utils
 import torch
+# Enable ROS 2 bridge if not already enabled
+enable_extension("omni.isaac.ros2_bridge")
 
 class Hybriped_runner(object):
     def __init__(self, physics_dt, render_dt, perception, gait, fallen=False) -> None:
@@ -141,6 +145,7 @@ class Hybriped_runner(object):
             self.first_step = True
         else:
             if not self.hybriped.recovery_mode:
+                #print(self._base_command)
                 self.hybriped.advance(step_size, self._base_command)
             else:
                 self.hybriped.recover()
@@ -180,12 +185,12 @@ class Hybriped_runner(object):
         Keyboard subscriber callback to when kit is updated.
 
         """
-
         # when a key is pressed for released  the command is adjusted w.r.t the key-mapping
         if event.type == carb.input.KeyboardEventType.KEY_PRESS:
             # on pressing, the command is incremented
-            if event.input.name in self._input_keyboard_mapping:
-                self._base_command += np.array(self._input_keyboard_mapping[event.input.name])
+            if self.hybriped.locomotion_mode:
+                if event.input.name in self._input_keyboard_mapping:
+                    self._base_command += np.array(self._input_keyboard_mapping[event.input.name])
 
             if event.input.name==self.transition_command:
                 if self.hybriped.locomotion_mode is None:
@@ -197,9 +202,15 @@ class Hybriped_runner(object):
 
         elif event.type == carb.input.KeyboardEventType.KEY_RELEASE:
             # on release, the command is decremented
-            if event.input.name in self._input_keyboard_mapping:
-                self._base_command -= np.array(self._input_keyboard_mapping[event.input.name])
+            if self.hybriped.locomotion_mode:
+                if event.input.name in self._input_keyboard_mapping:
+                    self._base_command -= np.array(self._input_keyboard_mapping[event.input.name])
         
+        if not self.hybriped.locomotion_mode:
+            if event.type == carb.input.KeyboardEventType.KEY_REPEAT:
+                if event.input.name in self._input_keyboard_mapping:
+                    self._base_command += np.array(self._input_keyboard_mapping[event.input.name])*0.1
+
         return True
 
 
@@ -208,18 +219,35 @@ def main():
     Parse arguments and instantiate the ANYmal runner
 
     """
+
     physics_dt = 1 / 800.0 # (1/(200*decimation)) (1/200=0.005=dt -> isaac gym)
     render_dt = 1 / 60.0
-    perception = False
+    perception = True
     gait = "rabbit"
     fallen = False
 
     runner = Hybriped_runner(physics_dt=physics_dt, render_dt=render_dt, perception=perception, gait=gait, fallen=fallen)
+    camera = Camera(
+        prim_path="/World/wheeled_hybriped/quadruped/base_link/camera",
+        position=np.array([-3.11, -1.87, 1.0]),
+        frequency=20,
+        resolution=(256, 256),
+        orientation=rot_utils.euler_angles_to_quats(np.array([0, 0, 0]), degrees=True),
+    )
+    camera.initialize()
+    simulation_app.update()
+    camera.initialize()
+
+    freq = 30
+    
+    
     simulation_app.update()
     runner.setup()
     simulation_app.update()
     runner._world.reset()
     simulation_app.update()
+    #publish_rgb(camera, freq)
+    publish_pointcloud_from_depth(camera, freq)
     runner.run()
     simulation_app.close()
 

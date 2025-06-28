@@ -42,9 +42,9 @@ class Hybriped_runner(object):
         prim.GetReferences().AddReference(asset_path)
 
         self._anymal = Hybriped(
-            prim_path="/World/Hybriped",
-            name="Hybriped",
-            position=np.array([0, 0, 0.63]),
+            prim_path="/World/Hybriped/quadruped",
+            name="hybriped",
+            position=np.array([0, 0, 0.9]),
         )
 
         self._base_command = np.zeros(3)
@@ -135,7 +135,7 @@ def main():
     Parse arguments and instantiate the ANYmal runner
 
     """
-    physics_dt = 1 / 800.0 # (1/(200*decimation)) (1/200=0.005=dt -> isaac gym)
+    physics_dt = 1 / 400.0 # (1/(200*decimation)) (1/200=0.005=dt -> isaac gym)
     render_dt = 1 / 60.0
 
     runner = Hybriped_runner(physics_dt=physics_dt, render_dt=render_dt)
