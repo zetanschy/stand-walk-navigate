@@ -5,4 +5,4 @@ assets/usd/*
 .vscode
 recov
 *.png
-*/carter_nvblox_ros.usd
+assets/urdf/hybriped_realsense/carter_nvblox_ros.usd
