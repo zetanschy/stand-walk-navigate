@@ -1,0 +1,45 @@
+RUN DOCKER:
+-cd $ISAAC_ROS_WS && ./src/isaac_ros_common/scripts/run_dev.sh
+    Fix error initializting container:
+    - sudo apt-get update
+    - sudo apt-get install -y ros-humble-isaac-ros-visual-slam
+    - colcon build
+
+Launch nav using isaac gt odom:
+    Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
+    -./python.sh hybriped/all_load_usd.py --odom
+    Inside container:
+    -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
+    -ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/full_warehouse_origin0.yaml
+
+Launch nav using vslam odom, localization working:
+    Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
+    -./python.sh hybriped/all_load_usd.py
+    Inside container:
+    -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
+    -ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/fabric/map.yaml
+    -ros2 launch nvblox_examples_bringup isaac_sim_visual_slam.launch.py (Set enable_imu_fusion to True for activating IMU)
+    Extra for visualization:
+    -rviz2 -d $(ros2 pkg prefix isaac_ros_visual_slam --share)/rviz/isaac_sim.cfg.rviz
+
+Extra for mapping:
+    Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
+    -./python.sh hybriped/all_load_usd.py
+    Inside container:
+    -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py (In nvblox.launch.py change to 'config/nvblox/specializations/nvblox_sim_global_mapping.yaml')
+    -ros2 launch nvblox_examples_bringup isaac_sim_visual_slam.launch.py (Comment the last two lines)
+    -python /workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/launch/teleop.py
+    Saving maps:
+    -Occupancy map saved every 3 min at /workspaces/isaac_ros-dev/
+    -Vslam pointcloud map saving:
+        -ros2 run rqt_service_caller rqt_service_caller --force-discover
+        -The path should be with points for some reason: .vslam_maps/ 
+
+Extra for odometry test:
+-usd: final_v2_nvbloxWorking_lab_origin0_imu_fixing
+-ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.2, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.2}}"
+-rviz2 -d $(ros2 pkg prefix isaac_ros_visual_slam --share)/rviz/isaac_sim.cfg.rviz
+Save map:
+-ros2 run rqt_service_caller rqt_service_caller --force-discover
+-The path should be with points for some reason: .vslam_maps/
+

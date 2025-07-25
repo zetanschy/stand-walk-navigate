@@ -8,7 +8,7 @@ SIM_DT = 1.0 / 60          # rendering (sim) step time
 
 # ✅ Your robot USD
 HYBRIPED_STAGE_PATH = "/World"
-HYBRIPED_USD_PATH = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0.usd"
+HYBRIPED_USD_PATH = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0_imu.usd"
 
 # ✅ Config with ROS 2 bridge enabled
 CONFIG = {
@@ -59,14 +59,14 @@ simulation_context.play()
 while simulation_app.is_running():
     simulation_context.step(render=True)
 
-    # ✅ Tick the ROS 2 Action Graph (required to trigger ROS2 pub/sub nodes)
-    try:
-        og.Controller.set(
-            og.Controller.attribute("/ActionGraph/OnImpulseEvent.state:enableImpulse"),
-            True
-        )
-    except Exception as e:
-        carb.log_warn(f"ROS 2 ActionGraph impulse tick failed: {e}")
+    # # ✅ Tick the ROS 2 Action Graph (required to trigger ROS2 pub/sub nodes)
+    # try:
+    #     og.Controller.set(
+    #         og.Controller.attribute("/ActionGraph/OnImpulseEvent.state:enableImpulse"),
+    #         True
+    #     )
+    # except Exception as e:
+    #     carb.log_warn(f"ROS 2 ActionGraph impulse tick failed: {e}")
 
 # ✅ Clean shutdown
 simulation_context.stop()

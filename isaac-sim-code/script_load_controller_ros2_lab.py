@@ -11,7 +11,7 @@ from omni.isaac.core import World
 
 def setup(db: og.Database):
     # Called once at graph startup
-    db.internal_state.hybriped = HybripedLab(prim_path="/World/quadruped", position=np.array([0, 0, 0.05]))
+    db.internal_state.hybriped = HybripedLab(prim_path="/World/quadruped", position=np.array([0, 0.0, 0.05]))#, orientation=np.array([0.7071068, 0, 0, 0.7071068]))
     db.internal_state.initialized = False
 
 
