@@ -24,22 +24,22 @@ navigation/
 │           └── map/{fabric,map_full}/{map.yaml,map.png}, full_warehouse_origin0.yaml
 └── isaac_sim/                 # Isaac Sim USD-loading & ROS-bridge scripts (run OUTSIDE the container)
     ├── launch_nav.py / launch_nav_policy.py / launch_nav_recovery.py   # launchers you run
-    ├── lab_wheeled.py, lab_recovery.py               # HybripedLab / RecoveryLab classes (imported by launchers)
+    ├── lab_wheeled.py, lab_recovery.py, lab_legged.py   # HybripedLab(wheeled/legged) / RecoveryLab classes
     ├── eval_nav.py, eval_plot.ipynb                  # nav trajectory eval + figures
-    ├── script_load_controller_ros2.py               # OmniGraph script-node controller loaded BY a USD
-    ├── hybriped.py, hybriped_lab.py                 #   classes referenced from the USD / controller
+    ├── controller_ros2.py                            # OmniGraph script-node controller (imports lab_legged)
+    ├── robot_legged.py                               # legacy Hybriped robot class
     └── commands_reference.txt                        # nav command notes (odom / mapping / map-saving)
 ```
 
-> **`script_load_controller_ros2.py`, `hybriped.py`, and `hybriped_lab.py` keep their
-> original filenames on purpose** — a scene USD embeds an OmniGraph *script node* that loads
-> the controller **by exact filename**, and it imports `hybriped.py`. The launchers / eval /
-> `lab_*` classes are safe to rename (nothing references them by filename from a USD).
+> **`controller_ros2.py` is loaded by a USD OmniGraph *script node* by exact filename.**
+> It was renamed from `script_load_controller_ros2_lab.py`, so **update that USD's
+> script-node path to `controller_ros2.py`** (and it imports `lab_legged`, formerly
+> `hybriped_lab`). The launchers / eval / `lab_*` / `robot_legged` files are pure Python —
+> imports are kept in sync, so those are safe.
 >
-> The earlier controllers `script_load_controller_ros2_lab.py`,
-> `script_load_controller_ros2_lab_wheeled.py`, and `script_quat_rot_ros2.py` were **removed**
-> (their USD script-node references are being updated separately). They are backed up at
-> `navigation/_removed_scripts_backup/` and remain in git history.
+> The earlier controllers `script_load_controller_ros2_lab_wheeled.py` and
+> `script_quat_rot_ros2.py` were **removed** (backed up at
+> `navigation/_removed_scripts_backup/`, and in git history).
 
 `hybriped.yaml` uses an **Omni** (holonomic) motion model with an MPPI controller, so the
 wheeled-legged robot can strafe — see the velocity/footprint settings inside it.

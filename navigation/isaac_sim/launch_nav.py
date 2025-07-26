@@ -23,9 +23,9 @@ SIM_DT = 1.0 / 60
 # ✅ Choose USD based on --odom flag
 HYBRIPED_STAGE_PATH = "/World"
 if args.odom:
-    HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0_imu_corrected.usd")
+    HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/hybriped_warehouse_odom.usd")
 else:
-    HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0_imu_corrected_wo_odom.usd")
+    HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/hybriped_warehouse.usd")
 
 # ✅ Config
 CONFIG = {
