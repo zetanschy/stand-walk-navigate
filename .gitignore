@@ -10,3 +10,6 @@ assets/usd/*
 recov
 *.png
 assets/urdf/hybriped_realsense/carter_nvblox_ros.usd
+# Generated nvblox map database (too large for git)
+isaac-sim-code/docker_ros_pkgs/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/data.mdb
+*.mdb
