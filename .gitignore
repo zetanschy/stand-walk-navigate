@@ -1,15 +1,28 @@
-runs/
-*/__pycache__/
-# Ignore all .pt files
-*.pt
+# Python
+__pycache__/
+*.py[cod]
 
-# But include only those with 'policy' in the name
-!*policy*.pt
-assets/usd/*
-.vscode
-recov
-*.png
-assets/urdf/hybriped_realsense/carter_nvblox_ros.usd
-# Generated nvblox map database (too large for git)
-isaac-sim-code/docker_ros_pkgs/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/data.mdb
-*.mdb
+# RL training artifacts — kept external (see learning/README.md)
+runs/
+logs/
+outputs/
+*.pt
+*.pth
+
+# Large generated data — kept external (see module READMEs)
+*.mdb                       # nvblox voxel / VSLAM pointcloud databases
+*collected_poses.json       # recovery pose-curriculum datasets (~147 MB each)
+
+# Cloned NVIDIA Isaac ROS packages — external, fetched by navigation/setup.sh (~1.7 GB)
+navigation/ros2_ws/src/isaac_ros_common/
+navigation/ros2_ws/src/isaac_ros_nvblox/
+navigation/ros2_ws/src/isaac_ros_visual_slam/
+navigation/ros2_ws/src/pointcloud_to_laserscan/
+# colcon build artifacts
+navigation/ros2_ws/build/
+navigation/ros2_ws/install/
+navigation/ros2_ws/log/
+
+# Editor / OS
+.vscode/
+.DS_Store

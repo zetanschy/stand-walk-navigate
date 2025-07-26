@@ -1,0 +1,140 @@
+diff --git a/scripts/rsl_rl/base/play.py b/scripts/rsl_rl/base/play.py
+index c86b4cf..ca42cef 100644
+--- a/scripts/rsl_rl/base/play.py
++++ b/scripts/rsl_rl/base/play.py
+@@ -179,6 +179,7 @@ def main():
+         # run everything in inference mode
+         with torch.inference_mode():
+             # agent stepping
++            print(env.unwrapped.scene.articulations["robot"].joint_names)
+             actions = policy(obs)
+             # actions = torch.zeros_like(actions)
+             # env stepping
+@@ -190,7 +191,7 @@ def main():
+                 break
+ 
+         if args_cli.keyboard:
+-            rsl_rl_utils.camera_follow(env)
++            rsl_rl_utils.camera_follow_side(env)
+ 
+         # time delay for real-time evaluation
+         sleep_time = dt - (time.time() - start_time)
+diff --git a/scripts/rsl_rl/rsl_rl_utils.py b/scripts/rsl_rl/rsl_rl_utils.py
+index 784c85c..4f5d6b4 100644
+--- a/scripts/rsl_rl/rsl_rl_utils.py
++++ b/scripts/rsl_rl/rsl_rl_utils.py
+@@ -25,3 +25,23 @@ def camera_follow(env):
+     env.unwrapped.viewport_camera_controller.update_view_location(
+         eye=smooth_camera_pos.cpu().numpy(), lookat=robot_pos.cpu().numpy()
+     )
++
++def camera_follow_side(env):
++    if not hasattr(camera_follow, "smooth_camera_positions"):
++        camera_follow.smooth_camera_positions = []
++    robot_pos = env.unwrapped.scene["robot"].data.root_pos_w[0]
++    robot_quat = env.unwrapped.scene["robot"].data.root_quat_w[0]
++    camera_offset = torch.tensor([0.0, 2.0, 1.0], dtype=torch.float32, device=env.device)
++    camera_pos = math_utils.transform_points(
++        camera_offset.unsqueeze(0), pos=robot_pos.unsqueeze(0), quat=robot_quat.unsqueeze(0)
++    ).squeeze(0)
++    camera_pos[2] = torch.clamp(camera_pos[2], min=0.1)
++    window_size = 50
++    camera_follow.smooth_camera_positions.append(camera_pos)
++    if len(camera_follow.smooth_camera_positions) > window_size:
++        camera_follow.smooth_camera_positions.pop(0)
++    smooth_camera_pos = torch.mean(torch.stack(camera_follow.smooth_camera_positions), dim=0)
++    env.unwrapped.viewport_camera_controller.set_view_env_index(env_index=0)
++    env.unwrapped.viewport_camera_controller.update_view_location(
++        eye=smooth_camera_pos.cpu().numpy(), lookat=robot_pos.cpu().numpy()
++    )
+diff --git a/source/robot_lab/robot_lab/assets/unitree.py b/source/robot_lab/robot_lab/assets/unitree.py
+index 44a8aec..93cc143 100644
+--- a/source/robot_lab/robot_lab/assets/unitree.py
++++ b/source/robot_lab/robot_lab/assets/unitree.py
+@@ -111,10 +111,11 @@ UNITREE_GO2_CFG = ArticulationCfg(
+ )
+ """Configuration of Unitree Go2 using DC motor.
+ """
+-
++MAX_TORQUE_GO2W = 23.5
+ UNITREE_GO2W_CFG = ArticulationCfg(
+     spawn=sim_utils.UsdFileCfg(
+         usd_path=f"{ISAACLAB_ASSETS_DATA_DIR}/Robots/Unitree/Go2W/go2w.usd",
++        # usd_path="/mnt/storage/Documents/IsaacSim_5/go2w-sim-ros2/assets/go2w_inertial.usd",
+         activate_contact_sensors=True,
+         rigid_props=sim_utils.RigidBodyPropertiesCfg(
+             disable_gravity=False,
+@@ -145,8 +146,8 @@ UNITREE_GO2W_CFG = ArticulationCfg(
+     actuators={
+         "legs": DCMotorCfg(
+             joint_names_expr=["^(?!.*_foot_joint).*"],
+-            effort_limit=23.5,
+-            saturation_effort=23.5,
++            effort_limit=MAX_TORQUE_GO2W,
++            saturation_effort=MAX_TORQUE_GO2W,
+             velocity_limit=30.0,
+             stiffness=25.0,
+             damping=0.5,
+@@ -154,8 +155,8 @@ UNITREE_GO2W_CFG = ArticulationCfg(
+         ),
+         "wheels": DCMotorCfg(
+             joint_names_expr=[".*_foot_joint"],
+-            effort_limit=23.5,
+-            saturation_effort=23.5,
++            effort_limit=MAX_TORQUE_GO2W,
++            saturation_effort=MAX_TORQUE_GO2W,
+             velocity_limit=30.0,
+             stiffness=0.0,
+             damping=0.5,
+diff --git a/source/robot_lab/robot_lab/tasks/locomotion/velocity/config/wheeled/unitree_go2w/rough_env_cfg.py b/source/robot_lab/robot_lab/tasks/locomotion/velocity/config/wheeled/unitree_go2w/rough_env_cfg.py
+index 8302a27..3be545f 100644
+--- a/source/robot_lab/robot_lab/tasks/locomotion/velocity/config/wheeled/unitree_go2w/rough_env_cfg.py
++++ b/source/robot_lab/robot_lab/tasks/locomotion/velocity/config/wheeled/unitree_go2w/rough_env_cfg.py
+@@ -85,7 +85,6 @@ class UnitreeGo2WRoughEnvCfg(LocomotionVelocityRoughEnvCfg):
+         self.observations.critic.joint_pos.params["wheel_asset_cfg"] = SceneEntityCfg(
+             "robot", joint_names=[self.wheel_joint_name]
+         )
+-        self.observations.policy.base_lin_vel.scale = 2.0
+         self.observations.policy.base_ang_vel.scale = 0.25
+         self.observations.policy.joint_pos.scale = 1.0
+         self.observations.policy.joint_vel.scale = 0.05
+diff --git a/source/robot_lab/robot_lab/tasks/locomotion/velocity/velocity_env_cfg.py b/source/robot_lab/robot_lab/tasks/locomotion/velocity/velocity_env_cfg.py
+index 5e43b3d..3429232 100644
+--- a/source/robot_lab/robot_lab/tasks/locomotion/velocity/velocity_env_cfg.py
++++ b/source/robot_lab/robot_lab/tasks/locomotion/velocity/velocity_env_cfg.py
+@@ -33,7 +33,7 @@ import robot_lab.tasks.locomotion.velocity.mdp as mdp
+ ##
+ # Pre-defined configs
+ ##
+-from isaaclab.terrains.config.rough import ROUGH_TERRAINS_CFG  # isort: skip
++from isaaclab.terrains.config.rough import HARD_ROUGH_TERRAINS_CFG, ROUGH_TERRAINS_CFG  # isort: skip
+ 
+ 
+ ##
+@@ -99,7 +99,7 @@ class MySceneCfg(InteractiveSceneCfg):
+ # MDP settings
+ ##
+ 
+-
++max_speed = 1.0
+ @configclass
+ class CommandsCfg:
+     """Command specifications for the MDP."""
+@@ -113,7 +113,7 @@ class CommandsCfg:
+         heading_control_stiffness=0.5,
+         debug_vis=True,
+         ranges=mdp.UniformThresholdVelocityCommandCfg.Ranges(
+-            lin_vel_x=(-1.0, 1.0), lin_vel_y=(-1.0, 1.0), ang_vel_z=(-1.0, 1.0), heading=(-math.pi, math.pi)
++            lin_vel_x=(-max_speed, max_speed), lin_vel_y=(-max_speed, max_speed), ang_vel_z=(-max_speed, max_speed), heading=(-math.pi, math.pi)
+         ),
+     )
+ 
+@@ -272,7 +272,7 @@ class EventCfg:
+         mode="startup",
+         params={
+             "asset_cfg": SceneEntityCfg("robot", body_names=""),
+-            "mass_distribution_params": (-3.0, 3.0),
++            "mass_distribution_params": (-0.0, 0.0),#(-3.0, 3.0),
+             "operation": "add",
+         },
+     )
