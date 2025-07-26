@@ -6,7 +6,7 @@
 #    `carter_navigation` package), and overlays the custom NAV2 config + maps into
 #    nvblox_examples_bringup.
 # 2. Links the repo's isaac_sim/ scripts into the Isaac Sim install's `hybriped/` folder,
-#    so `./python.sh hybriped/all_load_usd.py` runs THIS repo's code (the repo is the
+#    so `./python.sh hybriped/launch_nav.py` runs THIS repo's code (the repo is the
 #    source of truth — the scripts are no longer maintained in the Isaac Sim folder).
 #
 # The large NVIDIA repos and the Isaac Sim install are NOT vendored — clone/install separately.
@@ -54,7 +54,7 @@ if [[ -d "$ISAAC_SIM_PATH" ]]; then
   echo "   linked $(ls "$HERE"/isaac_sim/*.py "$HERE"/isaac_sim/*.ipynb 2>/dev/null | wc -l) files."
 else
   echo ">> Isaac Sim not found at '$ISAAC_SIM_PATH' — skipping script linking."
-  echo "   Or run directly:  cd $ISAAC_SIM_PATH && ./python.sh $HERE/isaac_sim/all_load_usd.py" >&2
+  echo "   Or run directly:  cd $ISAAC_SIM_PATH && ./python.sh $HERE/isaac_sim/launch_nav.py" >&2
 fi
 
 echo ">> NOTE: trained policies + USDs are referenced by ABSOLUTE paths inside the scripts"

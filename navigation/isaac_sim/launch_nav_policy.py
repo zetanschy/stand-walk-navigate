@@ -37,7 +37,7 @@ import carb
 from omni.isaac.core import World
 from omni.isaac.core.utils import prims, extensions, viewports
 from omni.isaac.nucleus import get_assets_root_path
-from hybriped_lab_wheeled import HybripedLab
+from lab_wheeled import HybripedLab
 import omni.appwindow
 
 import rclpy

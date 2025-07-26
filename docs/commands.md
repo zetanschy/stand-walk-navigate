@@ -77,7 +77,7 @@ docker_thesis
 ```bash
 # Outside the container — Isaac Sim with robot + ROS 2 bridge
 cd /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0
-./python.sh hybriped/all_load_usd.py
+./python.sh hybriped/launch_nav.py
 # Inside the container
 ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
 ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/fabric/map.yaml
@@ -89,7 +89,7 @@ rviz2 -d $(ros2 pkg prefix isaac_ros_visual_slam --share)/rviz/isaac_sim.cfg.rvi
 ### Navigation with Isaac ground-truth odometry
 ```bash
 # Outside the container
-./python.sh hybriped/all_load_usd.py --odom
+./python.sh hybriped/launch_nav.py --odom
 # Inside the container
 ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
 ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/full_warehouse_origin0.yaml

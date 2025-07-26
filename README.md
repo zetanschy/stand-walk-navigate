@@ -42,7 +42,7 @@ The headline workflow (full reference in [docs/commands.md](docs/commands.md)):
 
 ```bash
 # --- Simulation: load the robot in Isaac Sim with the ROS 2 bridge ---
-cd ~/.local/share/ov/pkg/isaac-sim-4.2.0 && ./python.sh hybriped/all_load_usd.py
+cd ~/.local/share/ov/pkg/isaac-sim-4.2.0 && ./python.sh hybriped/launch_nav.py
 
 # --- Train locomotion (velocity, robot_lab) — run from the robot_lab checkout ---
 python scripts/rsl_rl/base/train.py --task RobotLab-Isaac-Velocity-Rough-Hybriped-v0 --headless --kit_args="--/physics/collisionApproximateCylinders=true"

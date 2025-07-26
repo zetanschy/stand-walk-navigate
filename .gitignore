@@ -26,3 +26,6 @@ navigation/ros2_ws/log/
 # Editor / OS
 .vscode/
 .DS_Store
+
+# Backup of removed isaac_sim scripts (also in git history)
+navigation/_removed_scripts_backup/

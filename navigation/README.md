@@ -23,19 +23,23 @@ navigation/
 │           ├── navigation/hybriped.yaml          # Omni-drive NAV2 + MPPI tuned for Hybriped
 │           └── map/{fabric,map_full}/{map.yaml,map.png}, full_warehouse_origin0.yaml
 └── isaac_sim/                 # Isaac Sim USD-loading & ROS-bridge scripts (run OUTSIDE the container)
-    ├── all_load_usd.py                       # main nav launcher (baked-USD policy; --odom variant)
-    ├── wheeled_all_load_usd_full*.py         # wheeled live-policy launchers (+ _recovery)
-    ├── script_load_controller_ros2*.py       # OmniGraph script-node controllers loaded BY the USDs
-    ├── hybriped_lab*.py, recovery_*_lab*.py  # robot-control classes imported by the controllers/launchers
-    ├── *_teleop*.py, measure_nav*.py, plot_traj.ipynb   # teleop variants + nav metrics/figures
-    └── commands_reference.txt                # nav command notes (odom / mapping / map-saving)
+    ├── launch_nav.py / launch_nav_policy.py / launch_nav_recovery.py   # launchers you run
+    ├── lab_wheeled.py, lab_recovery.py               # HybripedLab / RecoveryLab classes (imported by launchers)
+    ├── eval_nav.py, eval_plot.ipynb                  # nav trajectory eval + figures
+    ├── script_load_controller_ros2.py               # OmniGraph script-node controller loaded BY a USD
+    ├── hybriped.py, hybriped_lab.py                 #   classes referenced from the USD / controller
+    └── commands_reference.txt                        # nav command notes (odom / mapping / map-saving)
 ```
 
-> **Do not rename or delete files in `isaac_sim/`.** The scene USDs embed OmniGraph
-> *script nodes* that load several of these scripts **by exact filename** (e.g.
-> `script_load_controller_ros2_lab.py`), and the scripts import one another by name.
-> Renaming or removing any of them breaks the USDs at runtime
-> (`OmniGraph Error: Could not open/read the script ...`).
+> **`script_load_controller_ros2.py`, `hybriped.py`, and `hybriped_lab.py` keep their
+> original filenames on purpose** — a scene USD embeds an OmniGraph *script node* that loads
+> the controller **by exact filename**, and it imports `hybriped.py`. The launchers / eval /
+> `lab_*` classes are safe to rename (nothing references them by filename from a USD).
+>
+> The earlier controllers `script_load_controller_ros2_lab.py`,
+> `script_load_controller_ros2_lab_wheeled.py`, and `script_quat_rot_ros2.py` were **removed**
+> (their USD script-node references are being updated separately). They are backed up at
+> `navigation/_removed_scripts_backup/` and remain in git history.
 
 `hybriped.yaml` uses an **Omni** (holonomic) motion model with an MPPI controller, so the
 wheeled-legged robot can strafe — see the velocity/footprint settings inside it.
@@ -50,7 +54,7 @@ echo "source $(pwd)/docker/env.sh" >> ~/.bashrc && source ~/.bashrc
 ```
 
 `setup.sh` also **symlinks** the `isaac_sim/` scripts into the Isaac Sim install's
-`hybriped/` folder, so `./python.sh hybriped/all_load_usd.py` runs **this repo's** copy —
+`hybriped/` folder, so `./python.sh hybriped/launch_nav.py` runs **this repo's** copy —
 the repo is the source of truth, the scripts are no longer maintained inside the Isaac Sim
 folder. (`models/` and other data already in that folder are left untouched.) Override the
 install location with `ISAAC_SIM_PATH=/path ./setup.sh`.
@@ -67,7 +71,7 @@ install location with `ISAAC_SIM_PATH=/path ./setup.sh`.
 docker_thesis            # = cd $ISAAC_ROS_WS && ./src/isaac_ros_common/scripts/run_dev.sh
 
 # 2. Outside the container — start Isaac Sim with the robot + ROS 2 bridge
-cd ~/.local/share/ov/pkg/isaac-sim-4.2.0 && ./python.sh hybriped/all_load_usd.py
+cd ~/.local/share/ov/pkg/isaac-sim-4.2.0 && ./python.sh hybriped/launch_nav.py
 
 # 3. Inside the container — nvblox + VSLAM + occupancy map (localization working)
 ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py

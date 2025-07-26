@@ -8,14 +8,14 @@ OR -docker_thesis
 
 Launch nav using isaac gt odom:
     Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
-    -./python.sh hybriped/all_load_usd.py --odom
+    -./python.sh hybriped/launch_nav.py --odom
     Inside container:
     -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
     -ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/full_warehouse_origin0.yaml
 
 Launch nav using vslam odom, localization working:
     Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
-    -./python.sh hybriped/all_load_usd.py
+    -./python.sh hybriped/launch_nav.py
     Inside container:
     -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py
     -ros2 launch nvblox_examples_bringup occupancy_map_server.launch.py occupancy_map_yaml_file:=/workspaces/isaac_ros-dev/src/isaac_ros_nvblox/nvblox_examples/nvblox_examples_bringup/config/map/fabric/map.yaml
@@ -25,7 +25,7 @@ Launch nav using vslam odom, localization working:
 
 Extra for mapping:
     Outside container, in /home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0:
-    -./python.sh hybriped/all_load_usd.py
+    -./python.sh hybriped/launch_nav.py
     Inside container:
     -ros2 launch nvblox_examples_bringup isaac_sim_example.launch.py (In nvblox.launch.py change to 'config/nvblox/specializations/nvblox_sim_global_mapping.yaml')
     -ros2 launch nvblox_examples_bringup isaac_sim_visual_slam.launch.py (Comment the last two lines)

@@ -40,8 +40,8 @@ import omni.appwindow
 from omni.isaac.core import World
 from omni.isaac.core.utils import prims, viewports, extensions
 from omni.isaac.nucleus import get_assets_root_path
-from hybriped_lab_wheeled import HybripedLab
-from recovery_hybriped_lab_wheeled import RecoveryLab
+from lab_wheeled import HybripedLab
+from lab_recovery import RecoveryLab
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
