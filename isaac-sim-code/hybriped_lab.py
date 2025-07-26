@@ -21,7 +21,6 @@ from omni.isaac.core.utils.prims import define_prim, get_prim_at_path
 from omni.isaac.core.utils.rotations import quat_to_rot_matrix
 from omni.isaac.core.utils.stage import get_current_stage
 from omni.isaac.nucleus import get_assets_root_path
-from omni.isaac.quadruped.utils import LstmSeaNetwork
 from pxr import Gf
 
 
@@ -68,7 +67,7 @@ class HybripedLab:
         # Policy
         #file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-rabbit_regular/policy_rotated.pt")[2]
         file_content = omni.client.read_file("/home/zetans/.local/share/ov/pkg/isaac-sim-4.2.0/hybriped/models/gait-rabbit_regular/policy_isaaclab_tuned.pt")[2]
-
+        #file_content = omni.client.read_file("/home/zetans/IsaacLab/logs/rsl_rl/hybriped_flat/2025-09-09_22-14-12/exported/policy.pt")[2]
         file = io.BytesIO(memoryview(file_content).tobytes())
         self._policy = torch.jit.load(file)
 
@@ -152,6 +151,8 @@ class HybripedLab:
         self.robot.get_articulation_controller().set_effort_modes("force")
         self.robot.get_articulation_controller().switch_control_mode("position")
         self.robot._articulation_view.set_gains(np.zeros(12) + 100, np.zeros(12) + 4)
+        print("DOF properties:", self.robot.dof_properties)
+        print(self.robot.dof_names)
 
     def post_reset(self) -> None:
         """
