@@ -8,11 +8,10 @@ Isaac Sim) stay external and are reconstructed by per-module setup scripts.
 
 ## Demo
 
-**Locomotion** — RL velocity policy on rough terrain:
-
-![Hybriped locomotion](docs/media/out_loco.gif)
-
-**Navigation** — NAV2 + nvblox driving the policy in Isaac Sim: [navx5.mp4](docs/media/navx5.mp4)
+| Locomotion | Navigation |
+|:---:|:---:|
+| <img src="docs/media/out_loco.gif" width="420"> | <img src="docs/media/nav.gif" width="420"> |
+| RL velocity policy on rough terrain | NAV2 + nvblox in Isaac Sim |
 
 ## Architecture
 
