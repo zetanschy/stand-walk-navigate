@@ -1,10 +1,8 @@
 # rl_hybriped
 
-Software for **Hybriped**, a wheeled-legged robot: reinforcement-learning policies for
+Software for a wheeled-legged robot: reinforcement-learning policies for
 locomotion and fall recovery, and an autonomous-navigation stack that drives a trained
-policy in simulation. This repository is the single, consolidated home for the project's
-**custom** code. The large third-party frameworks it depends on (IsaacLab, NVIDIA Isaac ROS,
-Isaac Sim) stay external and are reconstructed by per-module setup scripts.
+policy in simulation.
 
 ## Demo
 
