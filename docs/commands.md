@@ -25,7 +25,7 @@ python scripts/reinforcement_learning/rsl_rl/train.py --task=Isaac-Recovery-Roug
 # Eval
 python scripts/reinforcement_learning/rsl_rl/recovery_play.py --task=Isaac-Recovery-Rough-Wheeled-Hybriped-v0 --num_envs=100
 # Eval analysis
-python scripts/reinforcement_learning/rsl_rl/rough_recovery_play.py --task=Isaac-Recovery-Rough-Wheeled-Hybriped-LoadPoses-v0 --kit_args="--/physics/collisionApproximateCylinders=true" --num_envs=100 --headless
+python scripts/reinforcement_learning/rsl_rl/rough_recovery_play.py --task=Isaac-Recovery-Rough-Wheeled-Hybriped-LoadPoses-v0 --kit_args="--/physics/collisionApproximateCylinders=true" --num_envs=100 --load_run 2025-10-06_21-39-02
 ```
 
 ### Pose-curriculum (collect → train)

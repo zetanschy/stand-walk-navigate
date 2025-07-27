@@ -12,3 +12,15 @@
 *.jpeg  filter=lfs diff=lfs merge=lfs -text
 *.png   filter=lfs diff=lfs merge=lfs -text
 *.pgm   filter=lfs diff=lfs merge=lfs -text
+
+# Demo media
+*.gif   filter=lfs diff=lfs merge=lfs -text
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+
+# CAD sources (Autodesk Inventor / SolidWorks / STEP / PCB / etc.) — whole folder via LFS
+assets/cad/** filter=lfs diff=lfs merge=lfs -text
+
+# Trained policy checkpoints (the curated best models in models/)
+*.pt    filter=lfs diff=lfs merge=lfs -text
+*.onnx  filter=lfs diff=lfs merge=lfs -text
+*.pkl   filter=lfs diff=lfs merge=lfs -text

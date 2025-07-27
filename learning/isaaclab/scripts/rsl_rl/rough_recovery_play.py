@@ -49,7 +49,7 @@ import os
 import time
 import torch
 
-from rsl_rl.runners import OnPolicyRunner, OnPolicyRunnerConv2d
+from rsl_rl.runners import OnPolicyRunner
 
 from isaaclab.envs import DirectMARLEnv, multi_agent_to_single_agent
 from isaaclab.utils.assets import retrieve_file_path
@@ -123,12 +123,12 @@ def main():
     export_model_dir = os.path.join(os.path.dirname(resume_path), "exported")
     
     # if agent_cfg.policy.class_name == "ActorCriticConv2d":
-    export_policy_as_jit(
-        ppo_runner.alg.actor_critic, ppo_runner.obs_normalizer, path=export_model_dir, filename="policy.pt"
-    )
-    export_policy_as_onnx(
-        ppo_runner.alg.actor_critic, normalizer=ppo_runner.obs_normalizer, path=export_model_dir, filename="policy.onnx"
-    )
+    # export_policy_as_jit(
+    #     ppo_runner.alg.actor_critic, ppo_runner.obs_normalizer, path=export_model_dir, filename="policy.pt"
+    # )
+    # export_policy_as_onnx(
+    #     ppo_runner.alg.actor_critic, normalizer=ppo_runner.obs_normalizer, path=export_model_dir, filename="policy.onnx"
+    # )
         # --- Metrics setup ---
     dt = env.unwrapped.step_dt
     N  = getattr(env.unwrapped, "num_envs", env.num_envs if hasattr(env, "num_envs") else 1)

@@ -8,6 +8,9 @@ logs/
 outputs/
 *.pt
 *.pth
+# ...but DO keep the curated best models committed (via Git LFS)
+!learning/best_models/
+!learning/best_models/**
 
 # Large generated data — kept external (see module READMEs)
 *.mdb                       # nvblox voxel / VSLAM pointcloud databases

@@ -10,6 +10,30 @@ Everything ROS runs inside the Isaac ROS dev container.
 This module contains **only the custom files** — the large NVIDIA Isaac ROS packages are
 cloned by `setup.sh`, not vendored.
 
+## Architecture
+
+![Navigation architecture](../docs/media/Diagram.png)
+
+The system is a closed perception → planning → control → simulation loop:
+
+1. **Isaac Sim** simulates the robot in the warehouse and streams a **depth camera** feed.
+2. **Visual SLAM** (`isaac_ros_visual_slam`) consumes the depth/stereo stream and the map
+   server's **landmarks / pose-graph** to produce the robot's **localization** (odometry + pose).
+3. **3D Reconstruction** (`nvblox`) fuses the same depth feed into a 3D voxel map, exposed to
+   NAV2 as the **local costmap** (obstacles for local planning).
+4. **Map server** provides the prebuilt occupancy map as NAV2's **global costmap**.
+5. **NAV2** plans using global costmap + localization + local costmap and emits **velocity
+   commands** (`/cmd_vel`: vx, vy, ωz).
+6. **Locomotion policy** (the trained RL policy) takes the velocity command plus the robot's
+   **observations** and outputs **joint torques** — turning a high-level velocity goal into
+   the gaited leg/wheel motion that actually moves the wheeled-legged robot.
+7. Those torques drive the robot in **Isaac Sim**, which produces the next observations and
+   depth frame — closing the loop.
+
+In short: NAV2 decides *where* to go; the RL locomotion policy decides *how* to move the body
+to achieve the commanded velocity. This is what makes the stack work on a wheeled-legged robot
+rather than a simple differential-drive base (hence the **Omni** motion model in `hybriped.yaml`).
+
 ## Layout
 
 ```
