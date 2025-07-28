@@ -1,8 +1,12 @@
-# rl_hybriped
+# Stand, Walk, Navigate
+### Recovery-Aware Visual Navigation on a Low-Cost Wheeled Quadruped
 
-Software for a wheeled-legged robot: reinforcement-learning policies for
-locomotion and fall recovery, and an autonomous-navigation stack that drives a trained
-policy in simulation.
+[![arXiv](https://img.shields.io/badge/arXiv-2510.23902-b31b1b.svg)](https://arxiv.org/abs/2510.23902)
+IROS 2025 Workshop on Wheeled-Legged Robotics
+
+Reinforcement-learning policies for locomotion and fall recovery on a low-cost
+wheeled-legged robot, plus an autonomous-navigation stack (Nav2 + nvblox) that
+drives the trained policy in Isaac Sim.
 
 ## Demo
 
@@ -27,7 +31,7 @@ control → simulation loop. Full breakdown in [navigation/README.md](navigation
 | [`navigation/`](navigation/) | NAV2 path planning over an nvblox map with VSLAM odometry, driving the trained policy in Isaac Sim | [Isaac ROS](https://github.com/NVIDIA-ISAAC-ROS) (nvblox, VSLAM) + ROS 2 Humble |
 
 ```
-rl_hybriped/
+stand-walk-navigate/
 ├── learning/        # RL training overlays for IsaacLab + robot_lab + best_models/ (Git LFS)
 ├── navigation/      # Isaac ROS NAV2 workspace + Isaac Sim integration scripts
 ├── assets/          # shared robot descriptions: URDF, USD, meshes, maps (Git LFS)
