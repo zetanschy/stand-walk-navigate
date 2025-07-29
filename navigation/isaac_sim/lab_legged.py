@@ -56,8 +56,7 @@ class HybripedLab:
             if usd_path:
                 prim.GetReferences().AddReference(usd_path)
             else:
-                #asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped/urdf/hybriped_simplified_wo_limits_cylinder/hybriped_simplified_wo_limits_cylinder.usd"
-                asset_path = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_rotated/final_rotated.usd"
+                asset_path = "/home/zetans/Desktop/rl_hybriped/assets/usd/robots/hybriped_legged.usd"
                 
                 prim.GetReferences().AddReference(asset_path)
 

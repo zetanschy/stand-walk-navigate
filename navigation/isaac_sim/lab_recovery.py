@@ -66,7 +66,7 @@ class RecoveryLab:
             if usd_path:
                 prim.GetReferences().AddReference(usd_path)
             else:
-                asset_path = os.path.join(ASSETS_DIR, "urdf/final_paper/wheeled_legged/wheeled_legged.usd")
+                asset_path = os.path.join(ASSETS_DIR, "usd/robots/hybriped_wheeled.usd")
                 prim.GetReferences().AddReference(asset_path)
 
             self.robot = Articulation(prim_path=self._prim_path, name=name, position=position, orientation=orientation)

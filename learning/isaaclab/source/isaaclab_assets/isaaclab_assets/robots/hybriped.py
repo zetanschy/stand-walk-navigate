@@ -25,7 +25,7 @@ from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR
 
 HYBRIPED_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
-        usd_path=f"/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_rotatedv2/final_rotatedv2.usd",
+        usd_path=f"/home/zetans/Desktop/rl_hybriped/assets/usd/robots/hybriped_legged.usd",
         #usd_path=f"{ISAACLAB_NUCLEUS_DIR}/Robots/Unitree/A1/a1.usd",
         activate_contact_sensors=True,
         rigid_props=sim_utils.RigidBodyPropertiesCfg(

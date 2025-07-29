@@ -37,7 +37,7 @@ Extra for mapping:
         -The path should be with points for some reason: .vslam_maps/ 
 
 Extra for odometry test:
--usd: final_v2_nvbloxWorking_lab_origin0_imu_fixing
+-usd: assets/usd/scenes/warehouse_nav_odom.usd (launch_nav.py odometry variant)
 -ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.2, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.2}}"
 -rviz2 -d $(ros2 pkg prefix isaac_ros_visual_slam --share)/rviz/isaac_sim.cfg.rviz
 Save map:

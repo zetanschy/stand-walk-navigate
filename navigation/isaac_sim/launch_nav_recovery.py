@@ -49,7 +49,7 @@ from geometry_msgs.msg import Twist
 extensions.enable_extension("omni.isaac.ros2_bridge")
 
 # -------------------- Choose USD --------------------
-HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/wheeled_env_full.usd")
+HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "usd/scenes/warehouse_wheeled.usd")
 
 # ==================== Follow Camera Helper ====================
 def quat_rotate(q_wxyz, v_xyz):

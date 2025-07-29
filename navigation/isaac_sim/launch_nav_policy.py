@@ -123,8 +123,7 @@ class HybripedRunner:
 extensions.enable_extension("omni.isaac.ros2_bridge")
 
 # -------------------- Choose USD --------------------
-# HYBRIPED_USD_PATH = "/home/zetans/Desktop/rl_hybriped/assets/urdf/hybriped_realsense/final_v2_nvbloxWorking_lab_origin0_imu_corrected_wo_odom_wheeled.usd"
-HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "urdf/hybriped_realsense/wheeled_env_full_obstaclesv2.usd")
+HYBRIPED_USD_PATH = os.path.join(ASSETS_DIR, "usd/scenes/warehouse_wheeled_obstacles.usd")
 
 # -------------------- Main --------------------
 def main():

@@ -34,7 +34,7 @@ control → simulation loop. Full breakdown in [navigation/README.md](navigation
 stand-walk-navigate/
 ├── learning/        # RL training overlays for IsaacLab + robot_lab + best_models/ (Git LFS)
 ├── navigation/      # Isaac ROS NAV2 workspace + Isaac Sim integration scripts
-├── assets/          # shared robot descriptions: URDF, USD, meshes, maps (Git LFS)
+├── assets/          # URDF + meshes, USD robots and scenes, maps, CAD drawings (Git LFS)
 └── docs/commands.md # full command reference for both modules
 ```
 

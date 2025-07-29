@@ -25,7 +25,7 @@ from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR
 
 WHEELED_HYBRIPED_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
-        usd_path=f"/home/zetans/Desktop/rl_hybriped/assets/urdf/final_paper/wheeled_legged/wheeled_legged.usd",
+        usd_path=f"/home/zetans/Desktop/rl_hybriped/assets/usd/robots/hybriped_wheeled.usd",
         activate_contact_sensors=True,
         rigid_props=sim_utils.RigidBodyPropertiesCfg(
             disable_gravity=False,
